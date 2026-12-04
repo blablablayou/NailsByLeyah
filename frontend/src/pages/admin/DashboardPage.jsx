@@ -11,6 +11,7 @@ import { BalanceDialog, NoShowDialog, RefundDialog } from '../../components/Book
 import { refundProcessing } from '../../lib/refunds'
 import { BookingDetails } from './BookingDetails'
 import { NewBookingDialog } from './NewBookingDialog'
+import { DashboardMonthlySales } from './DashboardMonthlySales'
 import { Stars } from '../../components/StarRating'
 import { netReceived } from '../../lib/reportExcel'
 import { colorFor, colorLabel } from '../../lib/shades'
@@ -133,6 +134,9 @@ export default function DashboardPage() {
           <FeedbackCard />
         </div>
       </div>
+
+      {/* This month's sales report, view only; below everything above. */}
+      <DashboardMonthlySales today={d.today} refreshedAt={d.fetchedAt} />
 
       {/* The same New booking window as on Bookings; the dashboard refreshes once it is made. */}
       {creating && (

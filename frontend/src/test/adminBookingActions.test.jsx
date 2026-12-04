@@ -391,7 +391,8 @@ describe('Dashboard at a glance', () => {
     const reports = vi.spyOn(api.admin, 'monthlyReport')
     try {
       await openDashboard()
-      await waitFor(() => expect(reports).toHaveBeenCalledTimes(1))
+      await waitFor(() => expect(reports).toHaveBeenCalled())
+      const callsBefore = reports.mock.calls.length // This month, and the sales report section, both ask for the month
       await user.click(screen.getByRole('button', { name: '+ New booking' }))
       const dialog = await screen.findByRole('dialog', { name: 'New booking' })
       await user.click(within(dialog).getByRole('radio', { name: 'Facebook' }))
@@ -403,7 +404,7 @@ describe('Dashboard at a glance', () => {
       await user.click(within(dialog).getByRole('button', { name: 'Book and confirm' }))
 
       expect(await screen.findByText(/made for Ana Santos and confirmed/)).toBeInTheDocument()
-      await waitFor(() => expect(reports).toHaveBeenCalledTimes(2)) // This month asked again after the change
+      await waitFor(() => expect(reports.mock.calls.length).toBeGreaterThan(callsBefore)) // This month asked again after the change
     } finally {
       reports.mockRestore()
     }

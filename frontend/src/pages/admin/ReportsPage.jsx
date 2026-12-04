@@ -46,7 +46,7 @@ const isEmpty = (r) => !r.bookingsMade && !r.bookingsCompleted && !r.bookingsCan
  * Money first, then booking counts. Each figure appears once: the total shows what it is made of underneath, and the
  * completed services show how many appointments they were. With the period before, each money figure shows its change.
  */
-function Totals({ report, previous, previousLabel, soFar }) {
+export function Totals({ report, previous, previousLabel, soFar }) {
   const finished = report.bookingsCompleted
   const had = (pick) => (previous ? pick(previous) : undefined)
   return (
@@ -95,7 +95,7 @@ function Totals({ report, previous, previousLabel, soFar }) {
  * Money received on each day of the month, one bar per day. Hovering a bar shows its day and amount (a mouse, or a
  * tap on a phone); the same figures are in a table for screen readers, so the bars are not separate Tab stops.
  */
-function DayChart({ days }) {
+export function DayChart({ days }) {
   if (!days?.length) return null
   const values = days.map((d) => ({ date: d.date, amount: totalReceived(d) }))
   const max = Math.max(...values.map((v) => v.amount))
@@ -227,7 +227,7 @@ function MonthlyReport() {
   )
 }
 
-function ReportNotes() {
+export function ReportNotes() {
   return (
     <p className="muted small report-notes">Payments count on the day they were paid, refunds on the day they were sent; everything else on the day it happened.</p>
   )
