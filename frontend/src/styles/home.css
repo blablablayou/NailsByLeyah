@@ -102,10 +102,10 @@ html { scroll-padding-top: var(--header-h); }
 @media (prefers-reduced-motion: reduce) { .works-swap { transition: none; } }
 
 /* Tap a photo to see it full size */
-.hm-viewer { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; padding: 20px; background: rgb(253 242 246 / .92); backdrop-filter: blur(8px);
+.hm-viewer { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; padding: 20px; background: rgb(248 250 252 / .92); backdrop-filter: blur(8px);
   opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; cursor: zoom-out; }
 .hm-viewer.open { opacity: 1; visibility: visible; transition: opacity .3s ease, visibility 0s; }
-.hm-viewer img { max-width: 100%; max-height: calc(100svh - 40px); border-radius: 16px; border: 5px solid #fff; box-shadow: 0 20px 60px rgb(143 44 77 / .25);
+.hm-viewer img { max-width: 100%; max-height: calc(100svh - 40px); border-radius: 16px; border: 5px solid #fff; box-shadow: 0 20px 60px rgb(75 84 100 / .25);
   transform: scale(.94); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
 .hm-viewer.open img { transform: none; }
 /* The design caption: a white card under the photo on a phone or tablet. On a wide screen it sits to the left of the
@@ -113,7 +113,7 @@ html { scroll-padding-top: var(--header-h); }
 .hm-viewer-figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; }
 .hm-viewer-figure.has-caption img { max-height: calc(100svh - 190px); }
 .hm-viewer-caption { display: flex; flex-direction: column; gap: 6px; width: min(100%, 520px); padding: 16px 20px; text-align: left;
-  background: #fff; border-radius: 16px; box-shadow: 0 20px 60px rgb(143 44 77 / .18); transform: translateY(8px); opacity: 0;
+  background: #fff; border-radius: 16px; box-shadow: 0 20px 60px rgb(75 84 100 / .18); transform: translateY(8px); opacity: 0;
   transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s ease; }
 .hm-viewer.open .hm-viewer-caption { transform: none; opacity: 1; }
 .hm-viewer-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--rose-600); }
@@ -133,7 +133,7 @@ html { scroll-padding-top: var(--header-h); }
 /* ===== Back to top: appears once the hero is scrolled past ===== */
 .hm-to-top { position: fixed; right: 18px; bottom: 90px; z-index: 25; width: 52px; height: 52px; display: grid; place-items: center;
   border-radius: 12px; border: 0; background: var(--rose-600); color: #fff; cursor: pointer;
-  box-shadow: 0 8px 24px rgb(143 44 77 / .3); opacity: 0; visibility: hidden; transform: translateY(12px);
+  box-shadow: 0 8px 24px rgb(75 84 100 / .3); opacity: 0; visibility: hidden; transform: translateY(12px);
   transition: opacity .3s ease, transform .3s ease, visibility .3s, background .2s ease; }
 .hm-to-top.show { opacity: 1; visibility: visible; transform: none; }
 .hm-to-top:hover { background: var(--rose-700); }
@@ -184,21 +184,21 @@ html { scroll-padding-top: var(--header-h); }
 .hm-price-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
 .hm-price-actions .btn { text-transform: uppercase; letter-spacing: .05em; font-size: .85rem; }
 /* The full price list, in the style of Leyah's printed price card. */
-.pc { padding: 30px 30px 18px; border-radius: 18px; border: 5px solid #fff; background: #fdf1f4; box-shadow: 0 16px 40px rgb(143 44 77 / .18); text-align: center; color: #4a1f2e; }
+.pc { padding: 30px 30px 18px; border-radius: 18px; border: 5px solid #fff; background: #f8f4f6; box-shadow: 0 16px 40px rgb(75 84 100 / .18); text-align: center; color: #2f3a4a; }
 .pc-logo { display: block; width: 72%; max-width: 260px; height: auto; margin: 0 auto 6px; color: var(--burgundy); }
-.pc-title { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; font-family: var(--font-display); font-size: .82rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: #4a1f2e; }
-.pc-title::before, .pc-title::after { content: ''; flex: 1; height: 1px; background: #d98aa3; }
+.pc-title { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; font-family: var(--font-display); font-size: .82rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: #2f3a4a; }
+.pc-title::before, .pc-title::after { content: ''; flex: 1; height: 1px; background: #d9a3b0; }
 .pc-group + .pc-group { margin-top: 20px; }
-.pc-pill { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 4px 24px; border: 1.5px solid #d98aa3; border-radius: 99px; background: #fbe1e9;
-  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #4a1f2e; }
+.pc-pill { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 4px 24px; border: 1.5px solid #d9a3b0; border-radius: 99px; background: #f5e7ec;
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #2f3a4a; }
 .pc-pill small { font-size: .7em; letter-spacing: .04em; }
 .pc dl { margin: 0; display: grid; gap: 6px; }
 .pc-row { display: flex; align-items: baseline; gap: 8px; font-family: var(--font-display); font-size: 1.08rem; }
 .pc-row dt { text-align: left; }
 .pc-row dd { margin: 0; font-weight: 600; }
 .pc-plus { font-family: var(--font); font-weight: 800; font-size: 1.1em; margin-right: 1px; color: var(--burgundy); } /* the display font draws "+" thin */
-.pc-dots { flex: 1; min-width: 20px; border-bottom: 2px dotted #c49aa6; transform: translateY(-4px); }
-.pc-foot { margin: 18px 0 0; color: #d0718f; font-size: 1.3rem; }
+.pc-dots { flex: 1; min-width: 20px; border-bottom: 2px dotted #c9b3bc; transform: translateY(-4px); }
+.pc-foot { margin: 18px 0 0; color: #d9a3b0; font-size: 1.3rem; }
 
 /* ===== Meet Leyah (Phase 5): her story in a soft card on the left, her photo on the right, both the same height;
    stacked, story first, below 1024 px. ===== */
@@ -206,7 +206,7 @@ html { scroll-padding-top: var(--header-h); }
 .hm-about-inner { display: grid; gap: 24px; max-width: 1120px; margin: 0 auto; }
 @media (min-width: 1024px) { .hm-about-inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px; align-items: stretch; } }
 .hm-about-card { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 4.5vw, 52px); border: 1px solid var(--nude-200);
-  border-radius: 22px; background: #fdf3f1; box-shadow: var(--shadow); }
+  border-radius: 22px; background: #f9fafb; box-shadow: var(--shadow); }
 /* "About the owner": a soft pill between two thin lines. */
 .hm-about-pill { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
 .hm-about-pill::before, .hm-about-pill::after { content: ''; flex: 0 1 90px; height: 1px; background: var(--nude-200); }
@@ -275,7 +275,7 @@ html { scroll-padding-top: var(--header-h); }
 .hm-faq-list { max-width: 920px; margin: 0 auto; display: grid; gap: 10px; align-items: start; }
 .hm-faq-col { display: grid; gap: 10px; }
 @media (min-width: 820px) { .hm-faq-list { grid-template-columns: 1fr 1fr; } }
-.hm-faq-item { background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 18px rgb(176 59 98 / .06); overflow: hidden; }
+.hm-faq-item { background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 18px rgb(90 100 118 / .06); overflow: hidden; }
 .hm-faq-item h3 { font-size: inherit; }
 .hm-faq-q { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border: 0; background: none; cursor: pointer; text-align: left;
   font: 600 .78rem/1.35 var(--font); text-transform: uppercase; letter-spacing: .05em; color: var(--ink); }
@@ -291,15 +291,15 @@ html { scroll-padding-top: var(--header-h); }
 .hm-find { padding: 56px 20px 72px; background: var(--cream); }
 .visit-card { max-width: 920px; margin: 0 auto; display: grid; overflow: hidden; border-radius: 18px;
   background: radial-gradient(circle at 15% 10%, var(--rose-600), var(--rose-700) 65%); color: var(--cream);
-  box-shadow: 0 14px 36px rgb(143 44 77 / .2); }
+  box-shadow: 0 14px 36px rgb(75 84 100 / .2); }
 @media (min-width: 820px) { .visit-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
 .visit-copy { padding: clamp(22px, 3.5vw, 32px); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.visit-eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; font-weight: 700; color: rgb(253 249 246 / .65); }
+.visit-eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; font-weight: 700; color: rgb(255 255 255 / .65); }
 .visit-copy h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 3.4vw, 2.35rem); line-height: 1.05; text-transform: uppercase; letter-spacing: .02em; color: var(--white); margin-top: -2px; }
-.visit-lead { max-width: 40ch; text-transform: uppercase; letter-spacing: .04em; font-weight: 600; font-size: .78rem; line-height: 1.6; color: rgb(253 249 246 / .8); }
+.visit-lead { max-width: 40ch; text-transform: uppercase; letter-spacing: .04em; font-weight: 600; font-size: .78rem; line-height: 1.6; color: rgb(255 255 255 / .8); }
 .visit-facts { font-style: normal; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 2px; }
 .visit-pill, .visit-maps { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px;
-  border: 1px solid rgb(253 249 246 / .22); background: rgb(255 255 255 / .07); color: var(--white);
+  border: 1px solid rgb(255 255 255 / .22); background: rgb(255 255 255 / .07); color: var(--white);
   text-transform: uppercase; letter-spacing: .04em; font-weight: 700; font-size: .74rem; line-height: 1.35; }
 .visit-pill svg, .visit-maps svg { flex: none; width: 16px; height: 16px; }
 .visit-maps { margin-top: 6px; text-decoration: none; transition: background .2s ease, color .2s ease, transform .2s ease; }
@@ -325,7 +325,7 @@ html[data-home-section="visit"] .nav-link[href="/#visit"] { background: var(--ro
 /* Welcome after sign-up and email verification: a card under the header, above the page. */
 .hm-welcome { position: fixed; top: calc(var(--header-h) + 12px); left: 50%; transform: translateX(-50%); z-index: 50; width: min(620px, calc(100% - 32px));
   display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; border-radius: 16px; background: var(--white); border: 1px solid var(--green-100);
-  box-shadow: 0 14px 34px rgb(48 37 42 / .18); animation: hm-welcome-in .4s var(--ease) both; }
+  box-shadow: 0 14px 34px rgb(31 36 48 / .18); animation: hm-welcome-in .4s var(--ease) both; }
 @keyframes hm-welcome-in { from { opacity: 0; transform: translate(-50%, -10px); } }
 @media (prefers-reduced-motion: reduce) { .hm-welcome { animation: none; } }
 .hm-welcome p { flex: 1; font-size: var(--fs-body); color: var(--ink); }
