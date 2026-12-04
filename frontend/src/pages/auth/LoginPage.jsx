@@ -78,7 +78,7 @@ export default function LoginPage() {
       <div className="login-split">
       {/* A photo of Leyah's work beside the form; a short strip on phones. */}
       <aside className="login-art" aria-hidden="true">
-        <img src="/img/service-with-design.jpg" alt="" width="640" height="640" />
+        <img src="/img/nails-01.jpg" alt="" width="900" height="1200" />
         <div className="login-art-text">
           <p className="login-art-name">Nails by Leyah</p>
           <p>Soft gel sets, BIAB and nail art, booked in a few taps.</p>
