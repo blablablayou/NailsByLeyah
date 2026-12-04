@@ -68,14 +68,14 @@ function Bow() {
     <svg className="cp-bow" viewBox="0 0 220 190" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="cpBowA" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffe3ec" />
-          <stop offset=".5" stopColor="#f6a9c0" />
-          <stop offset="1" stopColor="#e07b9b" />
+          <stop offset="0" stopColor="#eef1f5" />
+          <stop offset=".5" stopColor="#b8c2cf" />
+          <stop offset="1" stopColor="#8a97a8" />
         </linearGradient>
         <linearGradient id="cpBowB" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffe8ef" />
-          <stop offset=".55" stopColor="#f3a2ba" />
-          <stop offset="1" stopColor="#d96f91" />
+          <stop offset="0" stopColor="#f6f8fb" />
+          <stop offset=".55" stopColor="#c9d1dc" />
+          <stop offset="1" stopColor="#6b7584" />
         </linearGradient>
       </defs>
       {/* tails */}
