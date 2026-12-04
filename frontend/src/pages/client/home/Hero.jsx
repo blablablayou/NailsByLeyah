@@ -29,8 +29,7 @@ export function Hero({ bookTo, revealAfter = 0 }) {
           {/* Two lines, one thought each; read as a single headline. */}
           <h1 id="hero-title"><span>Beautiful Nails,</span> <span>Beautiful You.</span></h1>
           <p className="hm-hero-lead">
-            Discover personalized nail care and elegant nail designs at NailsByLeyah. From simple, classic manicures to
-            creative nail art, every set is made with care.
+            Classic manicures to creative nail art, each set made with care at NailsByLeyah.
           </p>
           <Link to={bookTo} className="hm-hero-cta">Book an Appointment</Link>
         </div>

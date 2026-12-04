@@ -152,7 +152,7 @@ describe('Home page', () => {
     const { container } = renderApp('/')
     const hero = container.querySelector('#hero')
     expect(within(hero).getByRole('heading', { level: 1, name: 'Beautiful Nails, Beautiful You.' })).toBeInTheDocument()
-    expect(hero).toHaveTextContent('Discover personalized nail care and elegant nail designs at NailsByLeyah.')
+    expect(hero).toHaveTextContent('Classic manicures to creative nail art, each set made with care at NailsByLeyah.')
     expect(within(hero).getByRole('link', { name: 'Book an Appointment' })).toHaveAttribute('href', '/register')
     expect(hero.querySelector('.hm-eyebrow')).toBeNull() // no label above the title (D12)
     // The reference artwork (bottle, splash, hand), until Leah's photo (D4); decoration for screen readers.
