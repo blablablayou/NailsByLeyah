@@ -30,7 +30,7 @@ html { scroll-padding-top: var(--header-h); }
    splash and hand stay as they are. The card paints the cream itself, because it is the layer the artwork blends with. */
 .hm-hero { background: var(--cream); padding: 0; }
 .hm-hero-card { position: relative; background: var(--cream); overflow: hidden; }
-.hm-hero-art { display: block; background: url(/img/hero-reference.webp) no-repeat; mix-blend-mode: multiply; }
+.hm-hero-art { display: block; background: url(/img/hero-reference-slate.jpg) no-repeat; mix-blend-mode: multiply; }
 .hm-hero-copy, .hm-hero-art { opacity: 0; transform: translateY(12px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
 .hm-hero-art { transition-delay: .1s; }
 .hm-hero-card.is-shown .hm-hero-copy, .hm-hero-card.is-shown .hm-hero-art { opacity: 1; transform: none; }
@@ -184,12 +184,12 @@ html { scroll-padding-top: var(--header-h); }
 .hm-price-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
 .hm-price-actions .btn { text-transform: uppercase; letter-spacing: .05em; font-size: .85rem; }
 /* The full price list, in the style of Leyah's printed price card. */
-.pc { padding: 30px 30px 18px; border-radius: 18px; border: 5px solid #fff; background: #f8f4f6; box-shadow: 0 16px 40px rgb(75 84 100 / .18); text-align: center; color: #2f3a4a; }
+.pc { padding: 30px 30px 18px; border-radius: 18px; border: 5px solid #fff; background: #faf6f2; box-shadow: 0 16px 40px rgb(75 84 100 / .18); text-align: center; color: #2f3a4a; }
 .pc-logo { display: block; width: 72%; max-width: 260px; height: auto; margin: 0 auto 6px; color: var(--burgundy); }
 .pc-title { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; font-family: var(--font-display); font-size: .82rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: #2f3a4a; }
-.pc-title::before, .pc-title::after { content: ''; flex: 1; height: 1px; background: #d9a3b0; }
+.pc-title::before, .pc-title::after { content: ''; flex: 1; height: 1px; background: #a8937f; }
 .pc-group + .pc-group { margin-top: 20px; }
-.pc-pill { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 4px 24px; border: 1.5px solid #d9a3b0; border-radius: 99px; background: #f5e7ec;
+.pc-pill { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 4px 24px; border: 1.5px solid #a8937f; border-radius: 99px; background: #f5efe9;
   font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #2f3a4a; }
 .pc-pill small { font-size: .7em; letter-spacing: .04em; }
 .pc dl { margin: 0; display: grid; gap: 6px; }
@@ -197,8 +197,8 @@ html { scroll-padding-top: var(--header-h); }
 .pc-row dt { text-align: left; }
 .pc-row dd { margin: 0; font-weight: 600; }
 .pc-plus { font-family: var(--font); font-weight: 800; font-size: 1.1em; margin-right: 1px; color: var(--burgundy); } /* the display font draws "+" thin */
-.pc-dots { flex: 1; min-width: 20px; border-bottom: 2px dotted #c9b3bc; transform: translateY(-4px); }
-.pc-foot { margin: 18px 0 0; color: #d9a3b0; font-size: 1.3rem; }
+.pc-dots { flex: 1; min-width: 20px; border-bottom: 2px dotted #c4b4a6; transform: translateY(-4px); }
+.pc-foot { margin: 18px 0 0; color: #a8937f; font-size: 1.3rem; }
 
 /* ===== Meet Leyah (Phase 5): her story in a soft card on the left, her photo on the right, both the same height;
    stacked, story first, below 1024 px. ===== */
