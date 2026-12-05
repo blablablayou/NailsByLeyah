@@ -3,22 +3,27 @@ import { Link } from 'react-router'
 import { prefersReducedMotion } from './motion'
 
 /**
- * Hero, laid out like the reference design: a white card with an open polish bottle pouring a pink "splash" across to a
- * raised hand, and the headline, a line about the salon and Book an Appointment over the white space on the left.
+ * Hero, laid out like the second reference: on a soft gray band, the headline, a short peach rule, a line about the
+ * salon and a peach pill Book an Appointment on the left; two hands over a peach brush stroke on the right.
  *
- * The artwork is the reference design itself (public/img/hero-reference.webp), cropped below its header; three white
- * patches cover the reference's own text, exactly where it sits, so ours reads on clean white. It is temporary: the hand
- * is not Leah's work, and her own photo replaces it later (D4). Phones and tablets show the text first, then the hand
- * and splash on their own.
+ * The artwork (public/img/hero-hands.png) is cropped from that reference. It is temporary: the hands are not Leah's
+ * work, and her own photo replaces it later (D4). Phones and tablets show the text first, then the hands.
  *
  * The opening animation stays (D11): the copy appears, whole, once it ends (`revealAfter` ms), instead of typing.
+ * On later visits in the same session (no opening animation) the text and hands still fade up as the page opens.
  */
 export function Hero({ bookTo, revealAfter = 0 }) {
-  const [shown, setShown] = useState(() => revealAfter <= 0 || prefersReducedMotion())
+  // Starts hidden every time the home page opens, so the text and hands fade up on each visit, not only after the
+  // opening animation. With no opening animation the fade starts on the next frames, once the hidden state is painted.
+  const [shown, setShown] = useState(prefersReducedMotion)
   useEffect(() => {
     if (shown) return undefined
-    const timer = setTimeout(() => setShown(true), revealAfter)
-    return () => clearTimeout(timer)
+    if (revealAfter > 0) {
+      const timer = setTimeout(() => setShown(true), revealAfter)
+      return () => clearTimeout(timer)
+    }
+    let frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => setShown(true)) })
+    return () => cancelAnimationFrame(frame)
   }, [shown, revealAfter])
 
   return (
@@ -28,6 +33,7 @@ export function Hero({ bookTo, revealAfter = 0 }) {
         <div className="hm-hero-copy">
           {/* Two lines, one thought each; read as a single headline. */}
           <h1 id="hero-title"><span>Beautiful Nails,</span> <span>Beautiful You.</span></h1>
+          <span className="hm-hero-rule" aria-hidden="true" />
           <p className="hm-hero-lead">
             Classic manicures to creative nail art, each set made with care at NailsByLeyah.
           </p>
