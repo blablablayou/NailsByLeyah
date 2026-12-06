@@ -141,6 +141,10 @@ public static class ValidationRuleExtensions
             .Must(v => InputNormalizer.Text(v).Length is >= InputLimits.UsernameMinLength and <= InputLimits.UsernameMaxLength)
             .WithMessage($"Username must be {InputLimits.UsernameMinLength} to {InputLimits.UsernameMaxLength} characters.");
 
+    /// <summary>Blocks slurs and profanity (see ProfanityFilter). Used where a name is chosen at sign-up.</summary>
+    public static IRuleBuilderOptions<T, string> NotProfane<T>(this IRuleBuilder<T, string> rule) =>
+        rule.Must(v => !ProfanityFilter.IsBlocked(v)).WithMessage("This name isn't allowed. Please use a different one.");
+
     public static IRuleBuilderOptions<T, string> EmailAddressRule<T>(this IRuleBuilder<T, string> rule) =>
         rule
             .Must(v => !string.IsNullOrWhiteSpace(v)).WithMessage("Email address is required.")

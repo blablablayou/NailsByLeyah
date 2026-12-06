@@ -10,9 +10,9 @@ public sealed class RegisterRequestValidator : AbstractValidator<RegisterRequest
 {
     public RegisterRequestValidator()
     {
-        RuleFor(x => x.FirstName).PersonName("First Name");
-        RuleFor(x => x.LastName).PersonName("Last Name");
-        RuleFor(x => x.Username).Username();
+        RuleFor(x => x.FirstName).PersonName("First Name").NotProfane();
+        RuleFor(x => x.LastName).PersonName("Last Name").NotProfane();
+        RuleFor(x => x.Username).Username().NotProfane();
         RuleFor(x => x.Email).EmailAddressRule();
         RuleFor(x => x.PhoneNumber).PhoneNumber();
         RuleFor(x => x.Password).Password();
