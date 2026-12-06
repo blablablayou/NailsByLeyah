@@ -367,9 +367,10 @@ select.input { appearance: auto; }
 .login-art-text .login-art-name { font-family: var(--font-display); font-size: var(--fs-headline); font-weight: 600; opacity: 1; margin-bottom: 4px; }
 .login-split:not(.register-split) { min-height: 540px; } /* room for an error message, so the card keeps one size and doesn't move */
 .login-split:not(.register-split) .login-card { justify-content: flex-start; }
-.register-split { max-width: 1080px; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); } /* the sign-up form has two columns of fields */
+.register-split { max-width: 1080px; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); min-height: 800px; } /* the sign-up form has two columns of fields; 800px fits every error at once, so the card doesn't resize */
 @media (max-width: 719px) {
   .login-split, .register-split { grid-template-columns: 1fr; max-width: 440px; }
+  .register-split { min-height: 0; }
   .login-art { min-height: 150px; }
   .login-split:not(.register-split) { min-height: 0; }
   .login-art-text { padding: 16px 20px; }
