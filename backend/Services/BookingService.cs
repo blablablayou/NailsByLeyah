@@ -128,7 +128,7 @@ public sealed class BookingService(
         // A color request, or a color on every nail, stands in for the one main color.
         var everyNail = request.PerNailColors is { Left: { } l, Right: { } r } && l.Count(c => !string.IsNullOrWhiteSpace(c)) == StoneAddOn.MaxNailsPerHand
                         && r.Count(c => !string.IsNullOrWhiteSpace(c)) == StoneAddOn.MaxNailsPerHand;
-        var nailColor = ResolveColor(selection.Service, request.NailColor, colorRequest is not null || (perNailColors is not null && everyNail), rules);
+        var nailColor = ResolveColor(selection.Service, request.NailColor, colorRequest is not null || (perNailColors.Count > 0 && everyNail), rules);
         var quote = prices.Calculate(selection);
         var duration = selection.DurationMinutes;
         try
@@ -172,8 +172,7 @@ public sealed class BookingService(
                     RemovalServiceId = selection.Removal?.Id,
                     RemovalPrice = selection.Removal?.CalculatePrice(1) ?? 0,
                     NailColor = nailColor,
-                    PerNailColors = perNailColors,
-                    NailColors = PerNailColorsJson.Rows(perNailColors),
+                    NailColors = perNailColors,
                     ColorRequest = colorRequest,
                     ColorRequestStatus = colorRequest is null ? null : ColorRequestStatus.Pending,
                     TermsVersion = legalOptions.Value.TermsVersion,
@@ -362,29 +361,30 @@ public sealed class BookingService(
         return service.NeedsColor() ? text : null;
     }
 
-    /// <summary>Each nail's color, from the chart only; stored as JSON with five places per hand, thumb first.</summary>
-    private string? ResolvePerNailColors(CatalogService service, NailColorsRequest? requested, BookingRules rules)
+    /// <summary>
+    /// Each nail's color, from the chart only: one row per nail that has its own color, thumb first (nail 1 to 5 per hand).
+    /// Empty when no nail has its own color.
+    /// </summary>
+    private List<BookingNailColor> ResolvePerNailColors(CatalogService service, NailColorsRequest? requested, BookingRules rules)
     {
+        var rows = new List<BookingNailColor>();
         if (requested is null || !service.NeedsColor())
-            return null;
-        string?[] Hand(IReadOnlyList<string?>? nails, string field)
+            return rows;
+        void AddHand(IReadOnlyList<string?>? nails, string hand, string field)
         {
-            var result = new string?[StoneAddOn.MaxNailsPerHand];
-            for (var i = 0; i < Math.Min(result.Length, nails?.Count ?? 0); i++)
+            for (var i = 0; i < Math.Min(StoneAddOn.MaxNailsPerHand, nails?.Count ?? 0); i++)
             {
                 var color = string.IsNullOrWhiteSpace(nails![i]) ? null : InputNormalizer.Text(nails[i]!);
                 if (color is null)
                     continue;
-                result[i] = InStock((MatchListed(color) is { } listed && listed.StartsWith('#') ? listed : null)
+                var shade = InStock((MatchListed(color) is { } listed && listed.StartsWith('#') ? listed : null)
                             ?? throw new ValidationAppException(field, "Choose each nail's color from the color chart."), rules, field);
+                rows.Add(new BookingNailColor { Hand = hand, NailNo = i + 1, Color = shade });
             }
-            return result;
         }
-        var left = Hand(requested.Left, "perNailColors.left");
-        var right = Hand(requested.Right, "perNailColors.right");
-        if (left.All(c => c is null) && right.All(c => c is null))
-            return null;
-        return PerNailColorsJson.Write(left, right);
+        AddHand(requested.Left, "left", "perNailColors.left");
+        AddHand(requested.Right, "right", "perNailColors.right");
+        return rows;
     }
 
     // ---- Administrator operations ----
@@ -1027,7 +1027,7 @@ public static class BookingMapper
         b.NailColor,
         b.TermsVersion,
         b.TermsAcceptedAt,
-        PerNailColorsJson.FromRows(b.NailColors),
+        PerNailColorsMapper.FromRows(b.NailColors),
         b.ColorRequest,
         b.ColorRequestStatus?.ToString(),
         b.RescheduleCount,
@@ -1082,15 +1082,9 @@ public static class BookingMapper
     }
 }
 
-/// <summary>The per-nail colors column: {"left":[5],"right":[5]}, a null for a nail with the main color.</summary>
-public static class PerNailColorsJson
+/// <summary>Turns the stored per-nail color rows back into the response shape.</summary>
+public static class PerNailColorsMapper
 {
-    private sealed record Stored(string?[] Left, string?[] Right);
-
-    private static readonly System.Text.Json.JsonSerializerOptions Options = new(System.Text.Json.JsonSerializerDefaults.Web);
-
-    public static string Write(string?[] left, string?[] right) => System.Text.Json.JsonSerializer.Serialize(new Stored(left, right), Options);
-
     /// <summary>
     /// The response's colors, rebuilt from the rows: five per hand, a null for a nail with the main color. Null when no
     /// nail has its own color, as the column was before.
@@ -1105,27 +1099,4 @@ public static class PerNailColorsJson
         return new NailColorsRequest(Hand("left"), Hand("right"));
     }
 
-    /// <summary>The same colors as one row per nail that has its own color. A nail with the main color has no row.</summary>
-    public static List<BookingNailColor> Rows(string? json)
-    {
-        var rows = new List<BookingNailColor>();
-        if (string.IsNullOrEmpty(json))
-            return rows;
-        var stored = System.Text.Json.JsonSerializer.Deserialize<Stored>(json, Options);
-        if (stored is null)
-            return rows;
-        AddHand(rows, "left", stored.Left);
-        AddHand(rows, "right", stored.Right);
-        return rows;
-    }
-
-    private static void AddHand(List<BookingNailColor> rows, string hand, string?[] colors)
-    {
-        for (var i = 0; i < colors.Length; i++)
-        {
-            if (string.IsNullOrWhiteSpace(colors[i]))
-                continue;
-            rows.Add(new BookingNailColor { Hand = hand, NailNo = i + 1, Color = colors[i]!.Trim() });
-        }
-    }
 }

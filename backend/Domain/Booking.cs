@@ -22,12 +22,6 @@ public class Booking : IPayable, ICancellable, ISoftDeletable
     /// <summary>The nail color the client chose (from the salon's list), or null for a removal only.</summary>
     public string? NailColor { get; set; }
 
-    /// <summary>
-    /// Optional colors for each nail as JSON, {"left":[...5],"right":[...5]}, thumb first; a null nail has the main color.
-    /// Kept as one text column: it is only ever read and shown with the booking.
-    /// </summary>
-    public string? PerNailColors { get; set; }
-
     /// <summary>"Can't find your color?": the shade the client described, when it isn't on the chart.</summary>
     public string? ColorRequest { get; set; }
 
@@ -90,7 +84,7 @@ public class Booking : IPayable, ICancellable, ISoftDeletable
 
     public List<BookingAddOn> AddOns { get; set; } = [];
 
-    /// <summary>Each nail that has its own color, one row per nail (the normalized copy of PerNailColors).</summary>
+    /// <summary>Each nail that has its own color, one row per nail. A nail with the main color has no row.</summary>
     public List<BookingNailColor> NailColors { get; set; } = [];
     public List<Payment> Payments { get; set; } = [];
     public Cancellation? Cancellation { get; set; }

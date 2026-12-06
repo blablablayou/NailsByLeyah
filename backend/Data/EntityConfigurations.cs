@@ -95,7 +95,6 @@ internal sealed class BookingConfiguration : IEntityTypeConfiguration<Booking>
         });
 
         b.Property(x => x.NailColor).HasMaxLength(InputLimits.NailColorMaxLength);
-        b.Property(x => x.PerNailColors).HasMaxLength(InputLimits.PerNailColorsMaxLength);
         b.Property(x => x.ColorRequest).HasMaxLength(InputLimits.ColorRequestMaxLength);
         b.Property(x => x.TermsVersion).HasMaxLength(20);
         b.HasOne(x => x.RemovalService).WithMany().HasForeignKey(x => x.RemovalServiceId).OnDelete(DeleteBehavior.Restrict);
@@ -345,7 +344,6 @@ internal sealed class SalonSettingsConfiguration : IEntityTypeConfiguration<Salo
         b.Property(x => x.Bio).HasMaxLength(Services.SalonProfileService.BioMaxLength);
         b.Property(x => x.PhotoFileName).HasMaxLength(100);
         b.Property(x => x.PhotoContentType).HasMaxLength(40);
-        b.Property(x => x.OutOfStockColors).HasMaxLength(2000);
         b.HasData(new SalonSettings
         {
             Id = SalonSettings.SingletonId,

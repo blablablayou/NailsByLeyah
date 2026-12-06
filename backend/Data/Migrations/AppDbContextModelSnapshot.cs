@@ -277,11 +277,6 @@ namespace NailsByLeah.Api.Data.Migrations
                         .HasColumnType("character varying(20)")
                         .HasColumnName("payment_method");
 
-                    b.Property<string>("PerNailColors")
-                        .HasMaxLength(600)
-                        .HasColumnType("character varying(600)")
-                        .HasColumnName("per_nail_colors");
-
                     b.Property<decimal>("RefundDue")
                         .HasPrecision(10, 2)
                         .HasColumnType("numeric(10,2)")
@@ -1027,11 +1022,6 @@ namespace NailsByLeah.Api.Data.Migrations
                     b.Property<int?>("MaxDaysAhead")
                         .HasColumnType("integer")
                         .HasColumnName("max_days_ahead");
-
-                    b.Property<string>("OutOfStockColors")
-                        .HasMaxLength(2000)
-                        .HasColumnType("character varying(2000)")
-                        .HasColumnName("out_of_stock_colors");
 
                     b.Property<string>("PaymentAccountName")
                         .HasMaxLength(60)

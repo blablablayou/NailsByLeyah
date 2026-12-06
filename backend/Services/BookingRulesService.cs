@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Microsoft.Extensions.Options;
 using NailsByLeah.Api.Configuration;
 using NailsByLeah.Api.Contracts;
@@ -89,8 +88,6 @@ public sealed class BookingRulesService(
         if (!request.InStock)
             outOfStock.Add(listed);
         await settings.SetOutOfStockAsync(listed, !request.InStock, ct);
-        // Still written to the old column too, until it is dropped (see the normalization phases).
-        row.OutOfStockColors = outOfStock.Count == 0 ? null : JsonSerializer.Serialize(outOfStock);
         Touch(row, adminId);
         audit.Record(AuditActions.ColorStockChanged, nameof(SalonSettings), row.Id, $"{listed} {(request.InStock ? "back in stock" : "out of stock")}");
         await unitOfWork.SaveChangesAsync(ct);

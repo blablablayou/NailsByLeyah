@@ -34,9 +34,6 @@ public class SalonSettings
     public int? ClientRescheduleLimit { get; set; }
     public int? MaxDaysAhead { get; set; }
 
-    /// <summary>Chart shades Leyah has run out of, as a JSON array ("#06", ...). Clients can't pick them.</summary>
-    public string? OutOfStockColors { get; set; }
-
     public DateTime UpdatedAt { get; set; }
     public int? UpdatedByUserId { get; set; }
 }
