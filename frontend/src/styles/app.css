@@ -114,8 +114,9 @@ input, textarea, [contenteditable="true"] { caret-color: var(--burgundy); }
 }
 select.input { cursor: pointer; }
 
+/* fixed, not absolute: a hidden table placed absolutely would stretch the page and leave a gap under the footer. */
 .sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  position: fixed; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 .skip-link { position: absolute; left: -999px; top: 8px; z-index: 50; background: var(--white); padding: 8px 12px; border-radius: 8px; }
@@ -1154,26 +1155,51 @@ select.input { appearance: auto; }
 .terms-reminder strong { font-weight: 600; }
 .nav-signout { color: var(--rose-700); font-weight: 600; }
 
-/* From 900px the admin menu is a left sidebar: the header becomes a full-height column beside the page, and the
-   groups expand in place (the same panels as on a phone). The profile sits at the bottom of the sidebar. */
+/* From 900px the admin menu is a left sidebar: the header becomes a full-height column beside the page. The groups and the
+   profile are always shown (components/AdminNav.jsx). */
 @media (min-width: 900px) {
-  .admin-shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); grid-template-rows: auto auto; }
+  .admin-shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; }
   .admin-shell > .skip-link { grid-column: 1 / -1; }
-  .admin-shell > .site-header { grid-column: 1; grid-row: 1 / span 2; align-self: start; position: sticky; top: 0; height: 100vh; overflow-y: auto; border-bottom: 0; border-right: 1px solid var(--line); background: var(--white); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .admin-shell > .site-header { grid-column: 1; grid-row: 1 / span 2; align-self: start; position: sticky; top: 0; min-height: 100vh; max-height: 100vh; overflow-y: auto; border-bottom: 0; border-right: 1px solid var(--line); background: var(--white); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .admin-shell > main { grid-column: 2; grid-row: 1; }
   .admin-shell > .site-footer { grid-column: 2; grid-row: 2; align-self: start; }
-  .header-admin { flex-direction: column; align-items: stretch; flex-wrap: nowrap; height: 100%; min-height: 0; max-width: none; margin: 0; padding: 18px 12px; gap: 6px; }
+  .admin-shell > .site-header { display: flex; flex-direction: column; }
+  .header-admin { flex: 1; flex-direction: column; align-items: stretch; flex-wrap: nowrap; min-height: 0; max-width: none; margin: 0; padding: 18px 12px; gap: 6px; }
   .header-admin .menu-toggle { display: none; }
   .header-admin .brand { margin-right: 0; padding: 0 8px; }
   .site-nav-admin, .site-nav-admin.open { display: flex; flex: 1; flex-direction: column; align-items: stretch; width: 100%; padding: 0; gap: 2px; margin: 0; }
-  .site-nav-admin .nav-link { padding: 8px 12px; }
-  .nav-dropdown { position: static; }
-  .nav-trigger { width: 100%; }
-  .nav-panel, .nav-dropdown.open .nav-panel { display: grid; position: static; min-width: 0; max-width: none; background: none; border: 0; border-radius: 0; box-shadow: none; opacity: 1; transform: none; }
-  .nav-panel-inner { overflow: hidden; padding: 0; }
-  .site-nav-admin .nav-panel-inner { margin: 2px 0 4px 14px; padding-left: 10px; border-left: 2px solid var(--rose-100); }
-  .nav-profile { margin: auto 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); }
-  .nav-profile-trigger .nav-chevron { margin-left: auto; }
+}
+/* The admin menu: Dashboard, then the Management and Insights sections with their pages under a guide line, then the profile. */
+.site-nav-admin .nav-profile { margin: auto 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); }
+.nav-group-label { display: flex; align-items: center; justify-content: space-between; padding: 14px 12px 4px; font-size: var(--fs-small); font-weight: 600; color: var(--muted); }
+/* Indented under the group name, as before; the guide line itself is gone. */
+.nav-group-links { display: flex; flex-direction: column; gap: 2px; margin: 0 0 4px 26px; }
+.nav-sub-link { display: flex; align-items: center; min-height: 40px; width: 100%; padding: 8px 12px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: var(--fs-body); color: var(--ink-soft); text-decoration: none; text-align: left; cursor: pointer; }
+.nav-sub-link:hover { background: var(--rose-50); color: var(--rose-700); }
+.nav-sub-link.active { background: var(--rose-100); color: var(--rose-700); font-weight: 600; }
+.nav-sub-link:focus-visible { outline: none; box-shadow: var(--focus); }
+.nav-sub-link.nav-signout { color: var(--rose-700); font-weight: 600; }
+.site-nav-admin .nav-profile-trigger { align-items: center; gap: 10px; }
+.site-nav-admin .nav-profile-trigger .nav-chevron { margin-left: auto; }
+.site-nav-admin .nav-profile-trigger .nav-account-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; text-align: left; }
+/* The admin profile stays at the bottom of the sidebar. Opening it grows the links under the name (the grid animation
+   above), so the name rises smoothly as they slide out. */
+.site-nav-admin .nav-profile .nav-panel-inner { padding: 4px 0 0; }
+.nav-account-text { display: flex; flex-direction: column; min-width: 0; font-size: var(--fs-small); color: var(--muted); overflow-wrap: anywhere; }
+.nav-account-text strong { color: var(--burgundy); font-size: var(--fs-body); }
+.nav-account-text .nav-account-role { color: var(--rose-700); font-weight: 600; font-size: var(--fs-caption); }
+/* The client's account menu keeps its floating panel from 640px (the admin menu never floats). */
+@media (min-width: 640px) {
+  .site-nav:not(.site-nav-admin) .nav-dropdown { position: relative; }
+  .site-nav:not(.site-nav-admin) .nav-trigger { width: auto; }
+  .site-nav:not(.site-nav-admin) .nav-panel, .site-nav:not(.site-nav-admin) .nav-dropdown.open .nav-panel { display: block; }
+  .site-nav:not(.site-nav-admin) .nav-panel { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; min-width: 190px; max-width: min(280px, calc(100vw - 32px)); background: var(--white); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: var(--shadow-hover); opacity: 0; transform: translateY(-4px); transition: opacity .15s ease, transform .15s ease, visibility .15s; }
+  .site-nav:not(.site-nav-admin) .nav-dropdown.open .nav-panel { opacity: 1; transform: none; transition: opacity .15s ease, transform .15s ease, visibility 0s; }
+  .site-nav:not(.site-nav-admin) .nav-panel-end { left: auto; right: 0; min-width: 230px; }
+  .site-nav:not(.site-nav-admin) .nav-panel-inner { overflow: visible; padding: 6px; }
+  .site-nav:not(.site-nav-admin) .nav-profile { margin: 0 0 0 auto; padding: 0; border: 0; }
+  .site-nav:not(.site-nav-admin) .nav-profile-trigger .nav-chevron { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav-chevron, .nav-panel, .nav-dropdown.open .nav-panel { transition: none; }
@@ -1874,6 +1900,7 @@ select.input { appearance: auto; }
 .bd-client-photo { width: 48px; height: 48px; flex: none; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: var(--rose-100); color: var(--burgundy); font-family: var(--font-display); font-size: var(--fs-title); }
 .dash-client-photo { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; margin-right: 6px; vertical-align: -6px; }
 .client-cell { display: inline-flex; align-items: center; gap: 8px; }
+.client-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; white-space: nowrap; }
 .client-avatar { width: 28px; height: 28px; flex: none; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: var(--rose-100); color: var(--burgundy); font-size: var(--fs-small); font-weight: 700; }
 .client-avatar[data-initial]::before { content: attr(data-initial); } /* drawn by CSS, so the name cell reads as just the username */
 
@@ -2052,6 +2079,15 @@ td .color-request-badge { margin: 2px 0 0; align-self: flex-start; }
   color: var(--red-700); font-size: 9px; font-weight: 700; line-height: 1.2; text-align: center; white-space: nowrap; box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
 
 /* ---- Admin: client note, feedback reply, gallery ---- */
+.client-table td { padding: 12px 12px; }
+.client-table td:nth-child(3), .client-table td:nth-child(4), .client-table td:nth-child(5) { white-space: nowrap; }
+.client-detail-main, .client-detail-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.client-detail-toggle { margin: 0 0 2px -12px; }
+@media (min-width: 900px) {
+  .client-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 40px; align-items: start; }
+  .client-detail > .card-header { grid-column: 1 / -1; }
+}
+.client-detail .detail-list { gap: 6px 16px; }
 .client-note { display: flex; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
 .client-note p { margin: 0; }
 .client-note-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
@@ -2110,14 +2146,12 @@ td .color-request-badge { margin: 2px 0 0; align-self: flex-start; }
 /* Floats over the note below instead of pushing it down; the window's own scroll area grows to fit it. */
 .nb .calendar-pop { position: absolute; top: calc(100% + 8px); left: 0; right: auto; transform: none; margin: 0; width: 100%; max-width: 340px; z-index: 40; }
 
-/* The admin menu on a phone and tablet: one height for every row, only the current page filled, and each group's pages behind a guide line. The sidebar (900px and up) uses the same rows. */
+/* The admin menu on a phone and tablet: one height for every row. The sidebar (900px and up) uses the same rows. */
 @media (max-width: 899px) {
-  .site-nav-admin > .nav-link, .site-nav-admin .nav-trigger, .site-nav-admin .nav-panel-link {
-    display: flex; align-items: center; min-height: 44px; padding: 10px 12px; border-radius: 10px; font-size: var(--fs-body); }
-  .site-nav-admin .nav-trigger.active { background: none; color: var(--burgundy); font-weight: 600; }
-  .site-nav-admin .nav-trigger.active:hover { background: var(--rose-50); }
-  .site-nav-admin .nav-panel-inner { margin: 2px 0 4px 18px; padding-left: 8px; border-left: 2px solid var(--rose-100); }
-  .site-nav-admin .nav-profile-trigger { min-height: 48px; }
+  .site-nav-admin > .nav-link, .site-nav-admin .nav-sub-link, .site-nav-admin .nav-group-label {
+    min-height: 44px; }
+  .site-nav-admin > .nav-link { display: flex; align-items: center; padding: 10px 12px; border-radius: 10px; font-size: var(--fs-body); }
+  .site-nav-admin .nav-sub-link { font-size: var(--fs-body); }
 }
 .cc-action > span { margin-left: 6px; font-size: 1.15em; line-height: 1; }
 

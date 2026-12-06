@@ -27,6 +27,28 @@ describe('Client directory', () => {
     expect(usernames).not.toContain(`@${ADMIN.username}`)
   })
 
+  it('hides email and phone until Show is pressed, in the list and in the details', async () => {
+    const user = userEvent.setup()
+    await signIn(ADMIN)
+    renderApp('/admin/clients')
+    await user.type(await screen.findByLabelText(/Search clients/), account().email)
+
+    const row = (await screen.findByRole('button', { name: `Open @${account().username}` })).closest('tr')
+    expect(within(row).queryByText(account().email)).toBeNull()
+    expect(within(row).queryByText(account().phoneNumber)).toBeNull()
+
+    await user.click(within(row).getByRole('button', { name: `Show contact details for @${account().username}` }))
+    expect(within(row).getByText(account().email)).toBeInTheDocument()
+    expect(within(row).getByText(account().phoneNumber)).toBeInTheDocument()
+
+    await user.click(within(row).getByRole('button', { name: `Hide contact details for @${account().username}` }))
+    await user.click(within(row).getByRole('button', { name: `Open @${account().username}` }))
+    expect(await screen.findByRole('button', { name: 'Show contact details' })).toBeInTheDocument()
+    expect(screen.queryByText(account().phoneNumber)).toBeNull()
+    await user.click(screen.getByRole('button', { name: 'Show contact details' }))
+    expect(screen.getByText(account().phoneNumber)).toBeInTheDocument()
+  })
+
   it('finds clients by name, shows a new sign-up, and says when nothing matches', async () => {
     const user = userEvent.setup()
     await mockRequest('POST', '/auth/register', { body: { firstName: 'Zia', lastName: 'Lopez', username: 'zia.lopez', email: 'zia@example.test',
@@ -36,6 +58,7 @@ describe('Client directory', () => {
 
     await user.type(await screen.findByLabelText(/Search clients/), 'zia lopez')
     const row = (await screen.findByRole('button', { name: 'Open @zia.lopez' })).closest('tr')
+    await user.click(within(row).getByRole('button', { name: 'Show contact details for @zia.lopez' }))
     expect(row).toHaveTextContent('09185551234') // stored as 09…
     expect(row).toHaveTextContent('(not verified)')
 

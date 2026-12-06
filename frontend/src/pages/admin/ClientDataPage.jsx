@@ -12,6 +12,13 @@ import { LIMITS } from '../../validation/rules'
 
 const CONFIRM_WORD = 'DELETE'
 
+// Email and phone stay hidden until Leyah asks to see them (a screenshot or a shared screen shows only the masked form).
+const maskEmail = (email) => {
+  const [name, domain] = email.split('@')
+  return domain ? `${name.slice(0, 2)}${'•'.repeat(Math.max(3, name.length - 2))}@${domain}` : '•••'
+}
+const maskPhone = (phone) => (phone ? `${'•'.repeat(6)}${phone.slice(-2)}` : '')
+
 /**
  * Every registered client, A to Z by username, a page at a time, with a search by username, name, email or phone.
  * Opening one shows their details; from there their personal data can be deleted when they ask (Data Privacy Act of 2012).
@@ -27,6 +34,9 @@ export default function ClientDataPage() {
   const [deleted, setDeleted] = useState(false)
   const [opening, setOpening] = useState(null)
   const [confirming, setConfirming] = useState(false)
+  const [revealed, setRevealed] = useState({}) // client id -> true when that row's email and phone are showing
+  const [detailShown, setDetailShown] = useState(false)
+  const toggleRow = (id) => setRevealed((r) => ({ ...r, [id]: !r[id] }))
   const requests = useAsync(() => api.admin.deletionRequests(), [])
   const [params] = useSearchParams()
   const linkedId = Number(params.get('id')) || null
@@ -35,6 +45,7 @@ export default function ClientDataPage() {
     setOpening(id)
     setError(null)
     setDeleted(false)
+    setDetailShown(false)
     try {
       setClient(await api.admin.client(id))
     } catch (err) {
@@ -120,12 +131,18 @@ export default function ClientDataPage() {
                         </span>
                       </td>
                       <td>{c.firstName} {c.lastName}</td>
-                      <td>{c.email}{!c.emailVerified && <span className="muted small"> (not verified)</span>}</td>
-                      <td>{c.phoneNumber}</td>
+                      <td>{revealed[c.id] ? c.email : maskEmail(c.email)}{!c.emailVerified && <span className="muted small"> (not verified)</span>}</td>
+                      <td>{revealed[c.id] ? c.phoneNumber : maskPhone(c.phoneNumber)}</td>
                       <td>{formatDateTime(c.createdAt)}</td>
                       <td>
-                        <Button variant="secondary" size="sm" loading={opening === c.id} onClick={() => open(c.id)}
-                          aria-label={`Open @${c.username}`}>Open</Button>
+                        <div className="client-actions">
+                          <Button variant="ghost" size="sm" aria-pressed={Boolean(revealed[c.id])} onClick={() => toggleRow(c.id)}
+                            aria-label={`${revealed[c.id] ? 'Hide' : 'Show'} contact details for @${c.username}`}>
+                            {revealed[c.id] ? 'Hide' : 'Show'}
+                          </Button>
+                          <Button variant="secondary" size="sm" loading={opening === c.id} onClick={() => open(c.id)}
+                            aria-label={`Open @${c.username}`}>Open</Button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -138,16 +155,22 @@ export default function ClientDataPage() {
       </Card>
 
       {client && (
-        <Card title={`${client.firstName} ${client.lastName}`}>
+        <Card className="client-detail" title={`${client.firstName} ${client.lastName}`}>
           {client.deletionRequestedAt && (
             <Alert kind="warning" title="This client asked for their data to be deleted.">
               Requested on {formatDateTime(client.deletionRequestedAt)}, from their Profile page.
             </Alert>
           )}
+          <div className="client-detail-main">
+          <div className="client-detail-toggle">
+            <Button variant="ghost" size="sm" aria-pressed={detailShown} onClick={() => setDetailShown((v) => !v)}>
+              {detailShown ? 'Hide contact details' : 'Show contact details'}
+            </Button>
+          </div>
           <dl className="detail-list">
             <dt>Username</dt><dd>@{client.username}</dd>
-            <dt>Email</dt><dd>{client.email}</dd>
-            <dt>Phone</dt><dd>{client.phoneNumber}</dd>
+            <dt>Email</dt><dd>{detailShown ? client.email : maskEmail(client.email)}</dd>
+            <dt>Phone</dt><dd>{detailShown ? client.phoneNumber : maskPhone(client.phoneNumber)}</dd>
             <dt>Bookings</dt><dd>{client.bookingCount}</dd>
             <dt>Canceled</dt><dd>{client.cancelledCount ?? 0}</dd>
             <dt>No-shows</dt>
@@ -157,6 +180,8 @@ export default function ClientDataPage() {
             <dt>Design photos</dt><dd>{client.photoCount}</dd>
             <dt>Feedback</dt><dd>{client.feedbackCount}</dd>
           </dl>
+          </div>
+          <div className="client-detail-side">
           <ClientNote key={client.id} client={client} onSaved={setClient} />
           {client.activeBookingCount > 0 ? (
             <Alert kind="warning" title="This client still has an open booking.">
@@ -167,6 +192,7 @@ export default function ClientDataPage() {
           ) : (
             <div><Button variant="danger-ghost" onClick={() => setConfirming(true)}>Delete this client's data</Button></div>
           )}
+          </div>
         </Card>
       )}
 

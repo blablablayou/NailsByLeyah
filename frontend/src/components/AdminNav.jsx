@@ -4,13 +4,19 @@ import { useSalon } from './SalonProfile'
 
 const GROUPS = [
   {
-    id: 'management',
-    label: 'Management',
+    id: 'bookings',
+    label: 'Bookings',
     links: [
       { to: '/admin/bookings', label: 'Bookings' },
-      { to: '/admin/services', label: 'Services' },
       { to: '/admin/schedule', label: 'Schedule' },
       { to: '/admin/clients', label: 'Clients' },
+    ],
+  },
+  {
+    id: 'salon',
+    label: 'Salon',
+    links: [
+      { to: '/admin/services', label: 'Services' },
       { to: '/admin/gallery', label: 'Gallery' },
     ],
   },
@@ -25,8 +31,6 @@ const GROUPS = [
   },
 ]
 
-const isWithin = (pathname, to) => pathname === to || pathname.startsWith(`${to}/`)
-
 const Chevron = () => (
   <svg className="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M6 9l6 6 6-6" />
@@ -35,7 +39,8 @@ const Chevron = () => (
 
 /**
  * A button that shows a panel of links. Click or Enter/Space toggles it; Arrow Down opens it and moves in; arrows,
- * Home and End move between items; Escape closes it and returns to the button; leaving it closes it.
+ * Home and End move between items; Escape closes it and returns to the button; leaving the menu closes it (moving to another
+ * group in the same menu does not).
  * On phones the same panel expands in place inside the hamburger menu (see .nav-panel in app.css).
  */
 function NavDropdown({ id, open, onToggle, onClose, active, align, triggerClass = '', label, children }) {
@@ -77,7 +82,7 @@ function NavDropdown({ id, open, onToggle, onClose, active, align, triggerClass 
 
   return (
     <div className={open ? 'nav-dropdown open' : 'nav-dropdown'} onKeyDown={onKeyDown}
-      onBlur={(e) => { if (open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) onClose() }}>
+      onBlur={(e) => { if (open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && !e.relatedTarget.closest('.site-nav')) onClose() }}>
       <button ref={button} type="button" className={`nav-link nav-trigger ${triggerClass}${active ? ' active' : ''}`}
         aria-expanded={open} aria-controls={`nav-panel-${id}`} onClick={onToggle}>
         {label}
@@ -90,53 +95,55 @@ function NavDropdown({ id, open, onToggle, onClose, active, align, triggerClass 
   )
 }
 
-/** The administrator's menu: Dashboard, then related pages grouped under Management and Insights, then the profile. */
+/**
+ * The administrator's menu: Dashboard, then the Management and Insights pages, always shown as sections, then the profile
+ * (her name and role, My profile, and Log out). On phones the same list sits inside the hamburger menu.
+ */
 export function AdminNav({ user, onSignOut, menuOpen }) {
   const { pathname } = useLocation()
-  // Each group opens on its own, so Management and Insights can be open at the same time.
-  const [openIds, setOpenIds] = useState([])
+  const [open, setOpen] = useState(false)
   const [closedAt, setClosedAt] = useState(pathname)
-  const nav = useRef(null)
-  // Moving to another page closes any open panel, whichever way the move happened.
+  const box = useRef(null)
+  // Moving to another page closes the profile menu, whichever way the move happened.
   if (closedAt !== pathname) {
     setClosedAt(pathname)
-    setOpenIds([])
+    setOpen(false)
   }
-
   useEffect(() => {
-    if (!openIds.length) return undefined
-    const away = (e) => { if (!nav.current?.contains(e.target)) setOpenIds([]) }
+    if (!open) return undefined
+    const away = (e) => { if (!box.current?.contains(e.target)) setOpen(false) }
     document.addEventListener('pointerdown', away)
     return () => document.removeEventListener('pointerdown', away)
-  }, [openIds.length])
-
-  const close = () => setOpenIds([])
-  const closeOne = (id) => () => setOpenIds((current) => current.filter((x) => x !== id))
-  const toggle = (id) => () => setOpenIds((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id]))
+  }, [open])
+  const close = () => setOpen(false)
   const initial = user.firstName?.trim()[0]?.toUpperCase() ?? '?'
   const { photo } = useSalon() // Leyah's photo from her profile
 
   return (
-    <nav ref={nav} id="site-nav" className={menuOpen ? 'site-nav site-nav-admin open' : 'site-nav site-nav-admin'} aria-label="Main">
-      <NavLink to="/admin" end className="nav-link" onClick={close}>Dashboard</NavLink>
+    <nav id="site-nav" className={menuOpen ? 'site-nav site-nav-admin open' : 'site-nav site-nav-admin'} aria-label="Main">
+      <NavLink to="/admin" end className="nav-link">Dashboard</NavLink>
       {GROUPS.map((group) => (
-        <NavDropdown key={group.id} id={group.id} label={group.label} open={openIds.includes(group.id)} onToggle={toggle(group.id)} onClose={closeOne(group.id)}
-          active={group.links.some((link) => isWithin(pathname, link.to))}>
-          {group.links.map((link) => (
-            <NavLink key={link.to} to={link.to} className="nav-panel-link" onClick={close}>{link.label}</NavLink>
-          ))}
-        </NavDropdown>
-      ))}
-      <div className="nav-profile">
-        <NavDropdown id="profile" align="end" triggerClass="nav-profile-trigger" open={openIds.includes('profile')} onToggle={toggle('profile')} onClose={closeOne('profile')}
-          label={<><span className="nav-avatar" aria-hidden="true">{photo ? <img src={photo} alt="" /> : initial}</span><span className="sr-only">Account: </span><span className="nav-profile-name">{user.firstName}</span></>}>
-          <div className="nav-account">
-            <strong>{user.firstName} {user.lastName}</strong>
-            <span className="nav-account-role">Administrator</span>
+        <Fragment key={group.id}>
+          <p className="nav-group-label">{group.label}</p>
+          <div className="nav-group-links">
+            {group.links.map((link) => (
+              <NavLink key={link.to} to={link.to} className="nav-sub-link">{link.label}</NavLink>
+            ))}
           </div>
-          <NavLink to="/profile" className="nav-panel-link" onClick={close}>My profile</NavLink>
-          <div role="separator" className="nav-panel-divider" />
-          <button type="button" className="nav-panel-link nav-signout" onClick={onSignOut}>Log out</button>
+        </Fragment>
+      ))}
+      <div className="nav-profile" ref={box}>
+        <NavDropdown id="profile" triggerClass="nav-profile-trigger" open={open} onToggle={() => setOpen((v) => !v)} onClose={close}
+          label={<>
+            <span className="nav-avatar" aria-hidden="true">{photo ? <img src={photo} alt="" /> : initial}</span>
+            <span className="sr-only">Account: </span>
+            <span className="nav-account-text">
+              <strong>{user.firstName} {user.lastName}</strong>
+              <span className="nav-account-role">Administrator</span>
+            </span>
+          </>}>
+          <NavLink to="/profile" className="nav-sub-link" onClick={close}>My profile</NavLink>
+          <button type="button" className="nav-sub-link nav-signout" onClick={onSignOut}>Log out</button>
         </NavDropdown>
       </div>
     </nav>
