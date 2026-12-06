@@ -20,49 +20,39 @@ html { scroll-padding-top: var(--header-h); }
 .hm-sparkle:nth-of-type(3) { animation-delay: .8s !important; }
 @keyframes hm-twinkle { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
 
-/* ===== Hero: laid out like the reference design, across the whole section (edge to edge, no card). The reference
-   artwork (polish bottle, pink splash, raised hand) is cropped below its header: x 52–1396, y 285–945 of the
-   1448 × 1086 image. Three white patches cover the reference's own text exactly; our headline, text and button sit
-   on them. Temporary until Leah's photo (D4).
-   Wide screens: text over the artwork, sizes tied to the section's width (cqw) so everything stays in place.
-   Phones and tablets: the text first, then the hand and splash on their own. ===== */
-/* No white: the artwork was made on white, so it is blended into the cream (multiply). White turns cream, the bottle,
-   splash and hand stay as they are. The card paints the cream itself, because it is the layer the artwork blends with. */
+/* ===== Hero: laid out like the second reference, in the site's own colors: on the page's white, the headline, a short
+   taupe rule, a line about the salon and a slate pill button on the left; two hands over a brush stroke on the right.
+   The artwork (public/img/hero-hands.webp, 1077 x 976, on white) was recolored to the palette: the stroke is
+   --nude-200 and the nails a soft rose.
+   Temporary until Leah's photo (D4).
+   Phones and tablets: the text first, then the hands. ===== */
 .hm-hero { background: var(--cream); padding: 0; }
-.hm-hero-card { position: relative; background: var(--cream); overflow: hidden; }
-.hm-hero-art { display: block; background: url(/img/hero-reference-slate.jpg) no-repeat; mix-blend-mode: multiply; }
+.hm-hero-card { position: relative; display: flex; flex-direction: column; gap: 8px; max-width: 1200px; margin: 0 auto;
+  padding: 40px 24px 0; background: var(--cream); overflow: hidden; }
+.hm-hero-copy { order: -1; } /* text first on phones and tablets */
+.hm-hero-art { display: block; width: 100%; max-width: 520px; margin: 0 auto 32px; aspect-ratio: 1077 / 976;
+  background: url(/img/hero-hands.webp) center / contain no-repeat; }
 .hm-hero-copy, .hm-hero-art { opacity: 0; transform: translateY(12px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
 .hm-hero-art { transition-delay: .1s; }
 .hm-hero-card.is-shown .hm-hero-copy, .hm-hero-card.is-shown .hm-hero-art { opacity: 1; transform: none; }
-.hm-hero h1 { margin: 0 0 20px; font-family: var(--font-display); font-size: clamp(2.2rem, 7vw, 3rem); font-weight: 600; line-height: 1.08;
-  letter-spacing: -0.02em; color: var(--burgundy); }
+.hm-hero h1 { margin: 0; font-family: var(--font); font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 600; line-height: 1.3;
+  letter-spacing: -0.01em; color: var(--ink); }
 .hm-hero h1 span { display: block; } /* "Beautiful Nails," / "Beautiful You." */
-.hm-hero-lead { max-width: 34rem; margin: 0 0 28px; font-size: 1rem; line-height: 1.6; color: var(--ink-soft); text-wrap: pretty; }
-/* Outlined burgundy rectangle (as in the reference): the same shape as the header's Sign in, filled on hover. */
-.hm-hero-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border: 1.5px solid var(--burgundy);
-  border-radius: 6px; background: transparent; color: var(--burgundy); font-size: var(--fs-small); font-weight: 600; letter-spacing: .14em;
-  text-transform: uppercase; text-decoration: none; transition: background .25s ease, color .25s ease; }
-.hm-hero-cta:hover { background: var(--burgundy); color: var(--white); }
+/* The short taupe line under the headline. */
+.hm-hero-rule { display: block; width: 48px; height: 2px; margin: 22px 0; background: var(--dusty-rose); border-radius: 2px; }
+.hm-hero-lead { max-width: 30rem; margin: 0 0 28px; font-size: var(--fs-body); line-height: 1.7; color: var(--muted); text-wrap: pretty; }
+/* Pill, as in the reference, in the slate of the header's Sign in; a shade lighter on hover. */
+.hm-hero-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 28px; border: 0;
+  border-radius: 999px; background: var(--burgundy); color: var(--white); font-size: var(--fs-caption); font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; text-decoration: none; transition: background .25s ease, transform .25s ease; }
+.hm-hero-cta:hover { background: var(--rose-600); transform: translateY(-1px); }
 .hm-hero-cta:focus-visible { outline: none; box-shadow: var(--focus); }
 
-/* Phones and tablets: text, then the right part of the artwork (x 600–1396: splash and hand). */
-.hm-hero-card { display: flex; flex-direction: column; }
-.hm-hero-copy { order: -1; padding: 32px 24px 24px; } /* text first on phones and tablets */
-.hm-hero-art { aspect-ratio: 796 / 660; background-size: 181.91% auto; background-position: 92.02% 66.901%; }
-
 @media (min-width: 1024px) {
-  .hm-hero-card { display: block; container-type: inline-size; aspect-ratio: 1344 / 660; }
-  .hm-hero-art { position: absolute; inset: 0; aspect-ratio: auto; background-size: 107.738% auto; background-position: 50% 66.901%; }
-  /* White over the reference's headline, subtitle and button: their exact boxes on the image (position % = offset ÷ (100% − size)). */
-  .hm-hero-art::before { content: ''; position: absolute; inset: 0; background:
-      linear-gradient(#fff, #fff) 6.452% 8.194% / 35.417% 9.394% no-repeat,
-      linear-gradient(#fff, #fff) 5.933% 21.598% / 29.762% 10.909% no-repeat,
-      linear-gradient(#fff, #fff) 5.459% 38.737% / 23.661% 11.212% no-repeat; }
-  /* Our text where the reference's was: from 4.2% across and 7.4% down, ending above the bottle. */
-  .hm-hero-copy { position: absolute; left: 4.17%; top: 7.4%; width: 38%; padding: 0; }
-  .hm-hero h1 { font-size: 3.7cqw; margin-bottom: 1.4cqw; }
-  .hm-hero-lead { font-size: max(14px, 1.12cqw); margin-bottom: 1.8cqw; }
-  .hm-hero-cta { min-height: max(44px, 3.3cqw); padding: 0 1.7cqw; font-size: max(12px, .95cqw); }
+  .hm-hero-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 48px;
+    min-height: min(560px, calc(100vh - var(--header-h))); padding: 32px 48px 0 clamp(48px, 9vw, 150px); }
+  .hm-hero-copy { grid-column: 1; grid-row: 1; padding-bottom: 32px; }
+  .hm-hero-art { grid-column: 2; grid-row: 1; align-self: center; max-width: 560px; margin: 0 auto 32px 0; }
 }
 
 /* ===== Our Works (Phase 4): nine square photos, 3 × 3 on wide screens and 2 across below, then "View full gallery";
