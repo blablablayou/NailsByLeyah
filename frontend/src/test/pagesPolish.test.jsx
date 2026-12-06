@@ -5,7 +5,7 @@ import { getDb } from './mockBackend/db'
 import { addDays, today } from '../lib/dates'
 import { formatDate, formatTime } from '../lib/format'
 import { buildIcs } from '../lib/calendar'
-import { Change } from '../pages/admin/ReportsPage'
+import { Change, DayChart } from '../pages/admin/ReportsPage'
 
 // The My bookings and Sales reports polish of 2026-11-16.
 
@@ -138,6 +138,12 @@ describe('Report comparisons', () => {
     unmount()
     render(<Change now={500} before={200} label="Nov 14" lowerIsBetter />)
     expect(screen.getByText('↑ ₱300.00 vs Nov 14')).toHaveClass('worse')
+  })
+
+  it('says so on the month chart when no money came in yet', () => {
+    const emptyDay = (date) => ({ date, depositsCollected: 0, balancesReceived: 0 })
+    render(<DayChart days={[emptyDay('2026-12-01'), emptyDay('2026-12-02')]} />)
+    expect(screen.getByText('No money received yet this month.')).toBeInTheDocument()
   })
 
   it('shows nothing when nothing changed, or without the earlier figures', () => {

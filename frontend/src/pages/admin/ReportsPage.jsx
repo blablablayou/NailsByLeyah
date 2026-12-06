@@ -51,7 +51,7 @@ export function Totals({ report, previous, previousLabel, soFar }) {
   const had = (pick) => (previous ? pick(previous) : undefined)
   return (
     <div className="report-totals">
-      {isEmpty(report) && <p className="report-empty">Nothing was paid or booked on this {report.days ? 'month' : 'day'}.</p>}
+      {isEmpty(report) && !report.days && <p className="report-empty">Nothing was paid or booked on this day.</p>}
       <section aria-label="Sales" className="report-money">
         <h3 className="report-section-title">Sales</h3>
         <div className="report-hero" role="group" aria-label="Net received">
@@ -110,6 +110,7 @@ export function DayChart({ days }) {
       <div className="report-chart-head">
         <h3 className="report-section-title">Money received each day</h3>
         {max > 0 && <span className="report-hint">Highest {formatMoney(max)} on {formatDate(best.date)}</span>}
+        {max === 0 && <span className="report-hint">No money received yet this month.</span>}
       </div>
       <div className="report-bars" role="img" aria-label={summary}>
         {values.map((v) => (
