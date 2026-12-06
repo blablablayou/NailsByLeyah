@@ -70,6 +70,9 @@ public sealed class EfUnitOfWork(AppDbContext db) : IUnitOfWork
     private static Exception Translate(DbUpdateException ex, PostgresException pg) => pg.SqlState switch
     {
         PostgresErrorCodes.UniqueViolation => new UniqueConstraintViolationException(pg.ConstraintName, ex),
+        // ex_bookings_no_overlap: two active bookings would share time. Same answer as the app's own clash check.
+        PostgresErrorCodes.ExclusionViolation => new ConflictException(
+            "This time overlaps another appointment. Please choose another time.", "slot_unavailable"),
         _ when IsBusy(pg.SqlState) => new ConflictException(BusyMessage, "concurrency_conflict"),
         _ => ex,
     };
