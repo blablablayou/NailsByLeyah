@@ -111,6 +111,7 @@ internal sealed class BookingConfiguration : IEntityTypeConfiguration<Booking>
         b.HasOne(x => x.Client).WithMany().HasForeignKey(x => x.ClientId);
         b.HasOne(x => x.Service).WithMany().HasForeignKey(x => x.ServiceId);
         b.HasMany(x => x.AddOns).WithOne(a => a.Booking).HasForeignKey(a => a.BookingId);
+        b.HasMany(x => x.NailColors).WithOne(n => n.Booking).HasForeignKey(n => n.BookingId).OnDelete(DeleteBehavior.Cascade);
         b.HasMany(x => x.Payments).WithOne(p => p.Booking).HasForeignKey(p => p.BookingId);
         b.HasOne(x => x.Cancellation).WithOne(c => c.Booking).HasForeignKey<Cancellation>(c => c.BookingId);
 
@@ -135,6 +136,21 @@ internal sealed class BookingConfiguration : IEntityTypeConfiguration<Booking>
             .HasDatabaseName(IndexNames.BookingsPaymentIdempotencyKey)
             .IsUnique()
             .HasFilter("payment_idempotency_key IS NOT NULL");
+    }
+}
+
+internal sealed class BookingNailColorConfiguration : IEntityTypeConfiguration<BookingNailColor>
+{
+    public void Configure(EntityTypeBuilder<BookingNailColor> b)
+    {
+        b.ToTable("booking_nail_colors", t =>
+        {
+            t.HasCheckConstraint("ck_booking_nail_colors_hand", "hand IN ('left', 'right')");
+            t.HasCheckConstraint("ck_booking_nail_colors_nail_no", "nail_no BETWEEN 1 AND 10");
+        });
+        b.Property(x => x.Hand).HasMaxLength(5).IsRequired();
+        b.Property(x => x.Color).HasMaxLength(20).IsRequired();
+        b.HasIndex(x => new { x.BookingId, x.Hand, x.NailNo }).IsUnique().HasDatabaseName("ux_booking_nail_colors_nail");
     }
 }
 

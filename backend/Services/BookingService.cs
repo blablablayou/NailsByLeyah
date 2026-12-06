@@ -173,6 +173,7 @@ public sealed class BookingService(
                     RemovalPrice = selection.Removal?.CalculatePrice(1) ?? 0,
                     NailColor = nailColor,
                     PerNailColors = perNailColors,
+                    NailColors = PerNailColorsJson.Rows(perNailColors),
                     ColorRequest = colorRequest,
                     ColorRequestStatus = colorRequest is null ? null : ColorRequestStatus.Pending,
                     TermsVersion = legalOptions.Value.TermsVersion,
@@ -1096,5 +1097,29 @@ public static class PerNailColorsJson
             return null;
         var stored = System.Text.Json.JsonSerializer.Deserialize<Stored>(json, Options);
         return stored is null ? null : new NailColorsRequest(stored.Left, stored.Right);
+    }
+
+    /// <summary>The same colors as one row per nail that has its own color. A nail with the main color has no row.</summary>
+    public static List<BookingNailColor> Rows(string? json)
+    {
+        var rows = new List<BookingNailColor>();
+        if (string.IsNullOrEmpty(json))
+            return rows;
+        var stored = System.Text.Json.JsonSerializer.Deserialize<Stored>(json, Options);
+        if (stored is null)
+            return rows;
+        AddHand(rows, "left", stored.Left);
+        AddHand(rows, "right", stored.Right);
+        return rows;
+    }
+
+    private static void AddHand(List<BookingNailColor> rows, string hand, string?[] colors)
+    {
+        for (var i = 0; i < colors.Length; i++)
+        {
+            if (string.IsNullOrWhiteSpace(colors[i]))
+                continue;
+            rows.Add(new BookingNailColor { Hand = hand, NailNo = i + 1, Color = colors[i]!.Trim() });
+        }
     }
 }

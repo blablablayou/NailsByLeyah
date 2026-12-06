@@ -89,6 +89,9 @@ public class Booking : IPayable, ICancellable, ISoftDeletable
     public uint RowVersion { get; set; }
 
     public List<BookingAddOn> AddOns { get; set; } = [];
+
+    /// <summary>Each nail that has its own color, one row per nail (the normalized copy of PerNailColors).</summary>
+    public List<BookingNailColor> NailColors { get; set; } = [];
     public List<Payment> Payments { get; set; } = [];
     public Cancellation? Cancellation { get; set; }
 
@@ -361,6 +364,21 @@ public class BookingAddOn
 
     /// <summary>Amount charged for this add-on line when the booking was made (Ref 13.6).</summary>
     public decimal LinePrice { get; set; }
+}
+
+public class BookingNailColor
+{
+    public int Id { get; set; }
+    public int BookingId { get; set; }
+    public Booking Booking { get; set; } = null!;
+
+    /// <summary>"left" or "right".</summary>
+    public string Hand { get; set; } = "";
+
+    /// <summary>1 to 5, counting from the thumb on that hand.</summary>
+    public int NailNo { get; set; }
+
+    public string Color { get; set; } = "";
 }
 
 /// <summary>

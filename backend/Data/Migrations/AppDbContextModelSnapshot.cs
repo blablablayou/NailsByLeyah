@@ -497,6 +497,50 @@ namespace NailsByLeah.Api.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("NailsByLeah.Api.Domain.BookingNailColor", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BookingId")
+                        .HasColumnType("integer")
+                        .HasColumnName("booking_id");
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("color");
+
+                    b.Property<string>("Hand")
+                        .IsRequired()
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)")
+                        .HasColumnName("hand");
+
+                    b.Property<int>("NailNo")
+                        .HasColumnType("integer")
+                        .HasColumnName("nail_no");
+
+                    b.HasKey("Id")
+                        .HasName("pk_booking_nail_colors");
+
+                    b.HasIndex("BookingId", "Hand", "NailNo")
+                        .IsUnique()
+                        .HasDatabaseName("ux_booking_nail_colors_nail");
+
+                    b.ToTable("booking_nail_colors", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_booking_nail_colors_hand", "hand IN ('left', 'right')");
+
+                            t.HasCheckConstraint("ck_booking_nail_colors_nail_no", "nail_no BETWEEN 1 AND 10");
+                        });
+                });
+
             modelBuilder.Entity("NailsByLeah.Api.Domain.Cancellation", b =>
                 {
                     b.Property<int>("Id")
@@ -1569,6 +1613,18 @@ namespace NailsByLeah.Api.Data.Migrations
                     b.Navigation("Client");
                 });
 
+            modelBuilder.Entity("NailsByLeah.Api.Domain.BookingNailColor", b =>
+                {
+                    b.HasOne("NailsByLeah.Api.Domain.Booking", "Booking")
+                        .WithMany("NailColors")
+                        .HasForeignKey("BookingId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_booking_nail_colors_bookings_booking_id");
+
+                    b.Navigation("Booking");
+                });
+
             modelBuilder.Entity("NailsByLeah.Api.Domain.Cancellation", b =>
                 {
                     b.HasOne("NailsByLeah.Api.Domain.Booking", "Booking")
@@ -1673,6 +1729,8 @@ namespace NailsByLeah.Api.Data.Migrations
                     b.Navigation("AddOns");
 
                     b.Navigation("Cancellation");
+
+                    b.Navigation("NailColors");
 
                     b.Navigation("Payments");
 
