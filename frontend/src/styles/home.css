@@ -31,7 +31,10 @@ html { scroll-padding-top: var(--header-h); }
   padding: 40px 24px 0; background: var(--cream); overflow: hidden; }
 .hm-hero-copy { order: -1; } /* text first on phones and tablets */
 .hm-hero-art { display: block; width: 100%; max-width: 520px; margin: 0 auto 32px; aspect-ratio: 1077 / 976;
-  background: url(/img/hero-hands.webp) center / contain no-repeat; }
+  background: url(/img/hero-hands.webp) center / contain no-repeat;
+  /* The wrist runs off the bottom of the picture; fading that edge out reads as a soft finish, not a hard cut. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); }
 .hm-hero-copy, .hm-hero-art { opacity: 0; transform: translateY(12px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
 .hm-hero-art { transition-delay: .1s; }
 .hm-hero-card.is-shown .hm-hero-copy, .hm-hero-card.is-shown .hm-hero-art { opacity: 1; transform: none; }
@@ -144,7 +147,7 @@ html { scroll-padding-top: var(--header-h); }
 /* ===== Services & Pricing (Phase 3): white cards, three to a row and the rest centered under them (3 + 2), equal
    heights, the price at the same height on every card in a row; two to a row on tablets, one on phones. They fade up
    once (12 px, one after another), then the full price list unfolds on demand. ===== */
-.hm-prices { padding: 80px 20px 70px; text-align: center; background: var(--cream); }
+.hm-prices { padding: 124px 20px 70px; text-align: center; background: var(--cream); }
 .hm-svcs { --svc-gap: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--svc-gap); max-width: 1400px; margin: 0 auto; }
 .hm-svc { position: relative; flex: 0 1 calc((100% - 2 * var(--svc-gap)) / 3); display: flex; flex-direction: column; align-items: center;
   padding: 32px 26px 28px; background: var(--white); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
