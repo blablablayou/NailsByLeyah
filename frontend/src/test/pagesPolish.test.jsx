@@ -102,8 +102,8 @@ describe('Sales reports polish', () => {
     renderApp('/admin/reports')
     const total = await screen.findByRole('group', { name: 'Net received' })
     const short = new Date(`${addDays(today(), -1)}T00:00:00`).toLocaleDateString('en-PH', { month: 'short', day: 'numeric' })
-    expect(await within(total).findByText(new RegExp(`(vs|Same as) ${short}$`))).toBeInTheDocument()
     expect(within(total).getByText(`Today so far, compared with the whole of ${short}`)).toBeInTheDocument()
+    expect(within(total).queryByText(/Same as/)).toBeNull()
   })
 
   it('charts the money received on each day of the month', async () => {
@@ -140,9 +140,9 @@ describe('Report comparisons', () => {
     expect(screen.getByText('↑ ₱300.00 vs Nov 14')).toHaveClass('worse')
   })
 
-  it('says when nothing changed, and shows nothing without the earlier figures', () => {
-    const { unmount } = render(<Change now={0} before={0} label="October" />)
-    expect(screen.getByText('Same as October')).toBeInTheDocument()
+  it('shows nothing when nothing changed, or without the earlier figures', () => {
+    const { container, unmount } = render(<Change now={0} before={0} label="October" />)
+    expect(container).toBeEmptyDOMElement()
     unmount()
     const empty = render(<Change now={10} before={null} label="October" />)
     expect(empty.container).toBeEmptyDOMElement()

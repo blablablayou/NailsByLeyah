@@ -24,13 +24,13 @@ export default function ReportsPage() {
 }
 
 /**
- * "↑ ₱300.00 vs Nov 14", "↓ …", or "Same as Nov 14". Nothing while the earlier figures are still loading. Green means
- * better: for unpaid balances (lowerIsBetter) a fall is the good news.
+ * "↑ ₱300.00 vs Nov 14" or "↓ …". Nothing when the figure is the same, or while the earlier figures are still loading.
+ * Green means better: for unpaid balances (lowerIsBetter) a fall is the good news.
  */
 export function Change({ now, before, label, lowerIsBetter = false }) {
   if (before === undefined || before === null) return null
   const diff = Math.round((now - before) * 100) / 100
-  if (diff === 0) return <span className="report-change">Same as {label}</span>
+  if (diff === 0) return null
   const better = lowerIsBetter ? diff < 0 : diff > 0
   return (
     <span className={better ? 'report-change better' : 'report-change worse'}>
