@@ -22,6 +22,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<UserToken> UserTokens => Set<UserToken>();
     public DbSet<ReferenceImage> ReferenceImages => Set<ReferenceImage>();
     public DbSet<SalonSettings> SalonSettings => Set<SalonSettings>();
+    public DbSet<OutOfStockColor> OutOfStockColors => Set<OutOfStockColor>();
     public DbSet<BookingDraft> BookingDrafts => Set<BookingDraft>();
     public DbSet<Feedback> Feedback => Set<Feedback>();
     public DbSet<GalleryPhoto> GalleryPhotos => Set<GalleryPhoto>();

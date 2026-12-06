@@ -780,6 +780,19 @@ namespace NailsByLeah.Api.Data.Migrations
                     b.ToTable("gallery_photos", (string)null);
                 });
 
+            modelBuilder.Entity("NailsByLeah.Api.Domain.OutOfStockColor", b =>
+                {
+                    b.Property<string>("Color")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("color");
+
+                    b.HasKey("Color")
+                        .HasName("pk_out_of_stock_colors");
+
+                    b.ToTable("out_of_stock_colors", (string)null);
+                });
+
             modelBuilder.Entity("NailsByLeah.Api.Domain.Payment", b =>
                 {
                     b.Property<int>("Id")

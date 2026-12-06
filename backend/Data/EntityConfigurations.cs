@@ -321,6 +321,16 @@ public static class IndexNames
     public const string BookingsPaymentIdempotencyKey = "ux_bookings_payment_idempotency_key";
 }
 
+internal sealed class OutOfStockColorConfiguration : IEntityTypeConfiguration<OutOfStockColor>
+{
+    public void Configure(EntityTypeBuilder<OutOfStockColor> b)
+    {
+        b.ToTable("out_of_stock_colors");
+        b.HasKey(x => x.Color);
+        b.Property(x => x.Color).HasMaxLength(20);
+    }
+}
+
 internal sealed class SalonSettingsConfiguration : IEntityTypeConfiguration<SalonSettings>
 {
     public void Configure(EntityTypeBuilder<SalonSettings> b)

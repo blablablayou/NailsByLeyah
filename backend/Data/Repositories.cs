@@ -141,6 +141,8 @@ public interface IBlockedSlotRepository
 public interface ISalonSettingsRepository
 {
     Task<SalonSettings> GetAsync(CancellationToken ct = default);
+    Task<List<string>> GetOutOfStockColorsAsync(CancellationToken ct = default);
+    Task SetOutOfStockAsync(string color, bool outOfStock, CancellationToken ct = default);
 }
 
 public interface IBookingDraftRepository
@@ -595,4 +597,16 @@ internal sealed class SalonSettingsRepository(AppDbContext db) : ISalonSettingsR
     public async Task<SalonSettings> GetAsync(CancellationToken ct) =>
         await db.SalonSettings.FirstOrDefaultAsync(s => s.Id == SalonSettings.SingletonId, ct)
         ?? throw new InvalidOperationException("The salon_settings row is missing. Apply the database migrations.");
+
+    public Task<List<string>> GetOutOfStockColorsAsync(CancellationToken ct) =>
+        db.OutOfStockColors.AsNoTracking().Select(c => c.Color).ToListAsync(ct);
+
+    public async Task SetOutOfStockAsync(string color, bool outOfStock, CancellationToken ct)
+    {
+        var existing = await db.OutOfStockColors.FirstOrDefaultAsync(c => c.Color == color, ct);
+        if (outOfStock && existing is null)
+            db.OutOfStockColors.Add(new OutOfStockColor { Color = color });
+        else if (!outOfStock && existing is not null)
+            db.OutOfStockColors.Remove(existing);
+    }
 }
