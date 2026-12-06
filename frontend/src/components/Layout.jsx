@@ -38,6 +38,9 @@ export function Layout() {
   const setAccessDenied = () => setDismissedAt(location.key)
 
   const isAdmin = user?.role === 'Administrator'
+  // The admin sidebar belongs to the admin's own pages (My profile is reached from it). Public pages keep the public
+  // header, even for an admin signed in, so the site looks the same as it does for everyone else.
+  const adminArea = isAdmin && (location.pathname.startsWith('/admin') || location.pathname === '/profile')
 
   // Moving to another page: the new page fades in (opacity only, so fixed bars and sticky headers don't move). Not on
   // the first load, which has its own opening animation, and not with "Reduce motion".
@@ -53,7 +56,7 @@ export function Layout() {
   }, [location.pathname, location.hash])
 
   // The logo: on another page it goes home (or to Leyah's dashboard); already there, it glides back to the top.
-  const logoHome = isAdmin ? '/admin' : '/'
+  const logoHome = adminArea ? '/admin' : '/'
   const onLogoClick = (e) => {
     if (location.pathname !== logoHome) return
     e.preventDefault()
@@ -82,11 +85,11 @@ export function Layout() {
   }
 
   return (
-    <div className={isAdmin ? 'app-shell admin-shell' : 'app-shell'}>
+    <div className={adminArea ? 'app-shell admin-shell' : 'app-shell'}>
       <a href="#main" className="skip-link">Skip to content</a>
       <header className="site-header">
-        <div className={isAdmin ? 'header-inner header-admin' : 'header-inner header-split'}>
-          <Link to={logoHome} className="brand" onClick={onLogoClick} aria-label={isAdmin ? 'Nails by Leyah: dashboard' : 'Nails by Leyah: home'}>
+        <div className={adminArea ? 'header-inner header-admin' : 'header-inner header-split'}>
+          <Link to={logoHome} className="brand" onClick={onLogoClick} aria-label={adminArea ? 'Nails by Leyah: dashboard' : 'Nails by Leyah: home'}>
             <BrandLogo />
           </Link>
           <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="site-nav"
@@ -94,7 +97,7 @@ export function Layout() {
             <span className="sr-only">Menu</span>
             <span className="menu-bars" aria-hidden="true" />
           </button>
-          {isAdmin ? (
+          {adminArea ? (
             <AdminNav user={user} onSignOut={signOut} menuOpen={menuOpen} />
           ) : (
             // Wide screens: these two groups sit either side of the centered logo; phones show them stacked in the menu.
@@ -106,6 +109,7 @@ export function Layout() {
                 ))}
               </div>
               <div className="nav-side nav-side-end">
+                {isAdmin && <NavLink to="/admin" className="nav-link">Dashboard</NavLink>}
                 {/* About goes to Meet Leyah (built in Phase 5 of the landing page plan). */}
                 <Link to="/#about" className="nav-link">About</Link>
                 <Link to="/#visit" className="nav-link">Contact</Link>
