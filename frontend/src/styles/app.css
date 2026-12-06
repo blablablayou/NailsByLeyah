@@ -1130,7 +1130,7 @@ select.input { appearance: auto; }
 .error-screen { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 16px; text-align: center; }
 
 /* Admin navigation: Dashboard, Management and Insights groups, and the profile on the right (components/AdminNav.jsx).
-   One set of panels: they expand in place inside the hamburger menu, and float below their button from 640px. */
+   One set of panels: they expand in place inside the hamburger menu, and in the left sidebar from 900px. */
 .nav-trigger { display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; border: 0; background: none; font: inherit; font-weight: 500; cursor: pointer; text-align: left; }
 .nav-trigger:focus-visible, .nav-panel-link:focus-visible, .site-nav-admin > .nav-link:focus-visible { outline: none; box-shadow: var(--focus); }
 .nav-chevron { width: 15px; height: 15px; flex: none; transition: transform .18s ease; }
@@ -1154,24 +1154,25 @@ select.input { appearance: auto; }
 .terms-reminder strong { font-weight: 600; }
 .nav-signout { color: var(--rose-700); font-weight: 600; }
 
-@media (min-width: 640px) {
+/* From 900px the admin menu is a left sidebar: the header becomes a full-height column beside the page, and the
+   groups expand in place (the same panels as on a phone). The profile sits at the bottom of the sidebar. */
+@media (min-width: 900px) {
+  .admin-shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .admin-shell > .skip-link { grid-column: 1 / -1; }
+  .admin-shell > .site-header { grid-column: 1; grid-row: 1 / span 2; align-self: start; position: sticky; top: 0; height: 100vh; overflow-y: auto; border-bottom: 0; border-right: 1px solid var(--line); background: var(--white); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .admin-shell > main { grid-column: 2; grid-row: 1; }
+  .admin-shell > .site-footer { grid-column: 2; grid-row: 2; }
+  .header-admin { flex-direction: column; align-items: stretch; flex-wrap: nowrap; height: 100%; min-height: 0; max-width: none; margin: 0; padding: 18px 12px; gap: 6px; }
   .header-admin .menu-toggle { display: none; }
-  .site-nav-admin, .site-nav-admin.open { display: flex; flex: 1; flex-direction: row; align-items: center; width: auto; padding: 0; gap: 2px; margin-left: 8px; }
-  .site-nav-admin .nav-link { padding: 8px 10px; }
-  .nav-dropdown { position: relative; }
-  .nav-trigger { width: auto; }
-  .nav-panel, .nav-dropdown.open .nav-panel { display: block; }
-  .nav-panel { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; min-width: 190px; max-width: min(280px, calc(100vw - 32px)); background: var(--white); border: 1px solid var(--line); border-radius: 12px;
-    box-shadow: var(--shadow-hover); opacity: 0; transform: translateY(-4px); transition: opacity .15s ease, transform .15s ease, visibility .15s; }
-  .nav-dropdown.open .nav-panel { opacity: 1; transform: none; transition: opacity .15s ease, transform .15s ease, visibility 0s; }
-  .nav-panel-end { left: auto; right: 0; min-width: 230px; }
-  .nav-panel-inner { overflow: visible; padding: 6px; }
-  .nav-profile { margin: 0 0 0 auto; padding: 0; border: 0; }
-  .nav-profile-trigger .nav-chevron { margin-left: 0; }
-}
-@media (min-width: 960px) {
-  .site-nav-admin, .site-nav-admin.open { gap: 4px; margin-left: 16px; }
+  .header-admin .brand { margin-right: 0; padding: 0 8px; }
+  .site-nav-admin, .site-nav-admin.open { display: flex; flex: 1; flex-direction: column; align-items: stretch; width: 100%; padding: 0; gap: 2px; margin: 0; }
   .site-nav-admin .nav-link { padding: 8px 12px; }
+  .nav-dropdown { position: static; }
+  .nav-trigger { width: 100%; }
+  .nav-panel, .nav-dropdown.open .nav-panel { display: grid; position: static; min-width: 0; max-width: none; background: none; border: 0; border-radius: 0; box-shadow: none; opacity: 1; transform: none; }
+  .nav-panel-inner { overflow: hidden; padding: 0; }
+  .nav-profile { margin: auto 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); }
+  .nav-profile-trigger .nav-chevron { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav-chevron, .nav-panel, .nav-dropdown.open .nav-panel { transition: none; }
@@ -2108,8 +2109,8 @@ td .color-request-badge { margin: 2px 0 0; align-self: flex-start; }
 /* Floats over the note below instead of pushing it down; the window's own scroll area grows to fit it. */
 .nb .calendar-pop { position: absolute; top: calc(100% + 8px); left: 0; right: auto; transform: none; margin: 0; width: 100%; max-width: 340px; z-index: 40; }
 
-/* The admin menu on a phone: one height for every row, only the current page filled, and each group's pages behind a guide line. */
-@media (max-width: 639px) {
+/* The admin menu on a phone and tablet: one height for every row, only the current page filled, and each group's pages behind a guide line. The sidebar (900px and up) uses the same rows. */
+@media (max-width: 899px) {
   .site-nav-admin > .nav-link, .site-nav-admin .nav-trigger, .site-nav-admin .nav-panel-link {
     display: flex; align-items: center; min-height: 44px; padding: 10px 12px; border-radius: 10px; font-size: var(--fs-body); }
   .site-nav-admin .nav-trigger.active { background: none; color: var(--burgundy); font-weight: 600; }

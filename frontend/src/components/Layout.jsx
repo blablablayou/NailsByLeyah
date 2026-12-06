@@ -82,7 +82,7 @@ export function Layout() {
   }
 
   return (
-    <div className="app-shell">
+    <div className={isAdmin ? 'app-shell admin-shell' : 'app-shell'}>
       <a href="#main" className="skip-link">Skip to content</a>
       <header className="site-header">
         <div className={isAdmin ? 'header-inner header-admin' : 'header-inner header-split'}>
