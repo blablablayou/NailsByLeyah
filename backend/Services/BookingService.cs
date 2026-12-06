@@ -1027,7 +1027,7 @@ public static class BookingMapper
         b.NailColor,
         b.TermsVersion,
         b.TermsAcceptedAt,
-        PerNailColorsJson.Read(b.PerNailColors),
+        PerNailColorsJson.FromRows(b.NailColors),
         b.ColorRequest,
         b.ColorRequestStatus?.ToString(),
         b.RescheduleCount,
@@ -1091,12 +1091,18 @@ public static class PerNailColorsJson
 
     public static string Write(string?[] left, string?[] right) => System.Text.Json.JsonSerializer.Serialize(new Stored(left, right), Options);
 
-    public static NailColorsRequest? Read(string? json)
+    /// <summary>
+    /// The response's colors, rebuilt from the rows: five per hand, a null for a nail with the main color. Null when no
+    /// nail has its own color, as the column was before.
+    /// </summary>
+    public static NailColorsRequest? FromRows(IReadOnlyCollection<BookingNailColor> rows)
     {
-        if (string.IsNullOrEmpty(json))
+        if (rows.Count == 0)
             return null;
-        var stored = System.Text.Json.JsonSerializer.Deserialize<Stored>(json, Options);
-        return stored is null ? null : new NailColorsRequest(stored.Left, stored.Right);
+        string?[] Hand(string hand) => Enumerable.Range(1, StoneAddOn.MaxNailsPerHand)
+            .Select(n => rows.FirstOrDefault(r => r.Hand == hand && r.NailNo == n)?.Color)
+            .ToArray();
+        return new NailColorsRequest(Hand("left"), Hand("right"));
     }
 
     /// <summary>The same colors as one row per nail that has its own color. A nail with the main color has no row.</summary>

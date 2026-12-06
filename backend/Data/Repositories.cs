@@ -301,6 +301,7 @@ internal sealed class BookingRepository(AppDbContext db) : IBookingRepository
         .Include(b => b.Service)
         .Include(b => b.RemovalService)
         .Include(b => b.AddOns).ThenInclude(a => a.AddOn)
+        .Include(b => b.NailColors)
         .Include(b => b.Cancellation).ThenInclude(c => c!.CancelledBy)
         .Include(b => b.ConfirmedBy)
         .Include(b => b.Payments)
