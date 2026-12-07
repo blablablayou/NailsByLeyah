@@ -16,7 +16,7 @@
   --cream: #ffffff;
   --ink: #1f2430;
   --ink-soft: #4b5566;
-  --muted: #6b7584;
+  --muted: #5d6777; /* 5:1 even on the tinted --rose-100 background */
   --line: #e4e8ee;
   --white: #ffffff;
   --green-700: #1f6b46;
@@ -2757,3 +2757,9 @@ td .color-request-badge { margin: 2px 0 0; align-self: flex-start; }
 .deletion-list li:first-child { border-top: 0; }
 .deletion-list li > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .deletion-reason { overflow-wrap: anywhere; }
+
+/* Touch screens: the small buttons, chips and row menu grow to a 44px target. */
+@media (pointer: coarse) {
+  .btn-sm, .chip { min-height: 44px; }
+  .row-menu-button { width: 44px; height: 44px; }
+}
