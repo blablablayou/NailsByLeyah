@@ -3,6 +3,28 @@ import { createPortal } from 'react-dom'
 import { termsAndConditions, privacyPolicy } from '../content/legal'
 import { Button } from './ui'
 
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
+/**
+ * Keeps Tab and Shift+Tab inside a dialog: from its last control Tab wraps to the first, and from its first Shift+Tab
+ * wraps to the last. Also catches focus that has somehow left the dialog.
+ */
+export function keepFocusInside(e, container) {
+  if (e.key !== 'Tab' || !container) return
+  const items = [...container.querySelectorAll(FOCUSABLE)]
+  const active = document.activeElement
+  if (items.length === 0) { e.preventDefault(); container.focus(); return }
+  const first = items[0]
+  const last = items[items.length - 1]
+  if (e.shiftKey && (active === first || active === container || !container.contains(active))) {
+    e.preventDefault()
+    last.focus()
+  } else if (!e.shiftKey && (active === last || !container.contains(active))) {
+    e.preventDefault()
+    first.focus()
+  }
+}
+
 /**
  * Accessible dialog: focus moves inside, Escape and the backdrop close it, focus returns afterwards. It is drawn at
  * the end of the page body, so no card or animation it is opened from can tuck it under the sticky header.
@@ -21,7 +43,10 @@ export function Modal({ title, onClose, children, footer, wide = false, size = w
   useEffect(() => {
     const previouslyFocused = document.activeElement
     dialogRef.current?.focus()
-    const onKey = (e) => e.key === 'Escape' && onCloseRef.current()
+    const onKey = (e) => {
+      if (e.key === 'Escape') onCloseRef.current()
+      else keepFocusInside(e, dialogRef.current)
+    }
     document.addEventListener('keydown', onKey)
     document.body.classList.add('modal-open')
     return () => {

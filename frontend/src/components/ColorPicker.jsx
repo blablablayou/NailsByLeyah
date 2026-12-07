@@ -1,6 +1,7 @@
 import { memo, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { LIMITS } from '../validation/rules'
+import { keepFocusInside } from './Modal'
 import { COLLECTION, SHADE_COLORS, SHADE_NAMES, colorFor, colorLabel, perNailText, shadeNumber } from '../lib/shades'
 
 /**
@@ -209,7 +210,10 @@ export function ColorPickerModal({ value, onChoose, onClose, nails: savedNails, 
   useEffect(() => {
     const before = document.activeElement
     ;(dialogRef.current?.querySelector('.cp-grid [aria-checked="true"]') ?? dialogRef.current)?.focus()
-    const onKey = (e) => e.key === 'Escape' && onCloseRef.current()
+    const onKey = (e) => {
+      if (e.key === 'Escape') onCloseRef.current()
+      else keepFocusInside(e, dialogRef.current)
+    }
     document.addEventListener('keydown', onKey)
     document.body.classList.add('modal-open')
     return () => {
