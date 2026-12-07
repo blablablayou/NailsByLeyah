@@ -97,7 +97,6 @@ export default function ActivityLogPage() {
                     </span>
                     <span className="activity-details" data-label="Details">
                       {entry.details ?? <span className="muted">—</span>}
-                      {entry.ipAddress && <span className="activity-entity">From {entry.ipAddress}</span>}
                     </span>
                   </div>
                 ))}
