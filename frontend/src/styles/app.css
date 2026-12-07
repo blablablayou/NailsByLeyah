@@ -32,7 +32,8 @@
   --radius-sm: 9px;
   --shadow: 0 1px 2px rgb(31 36 48 / 0.05), 0 6px 20px rgb(61 74 92 / 0.06);
   --shadow-hover: 0 2px 4px rgb(31 36 48 / 0.06), 0 12px 28px rgb(61 74 92 / 0.12);
-  --focus: 0 0 0 3px rgb(168 147 127 / 0.45);
+  /* Solid ring with a white gap: about 9:1 against white, well above the 3:1 WCAG asks for. */
+  --focus: 0 0 0 2px var(--white), 0 0 0 4px var(--rose-700);
   /* Sizes shared by inputs and buttons, so they line up in a row. */
   --control-h: 40px;
   --control-h-sm: 32px;
