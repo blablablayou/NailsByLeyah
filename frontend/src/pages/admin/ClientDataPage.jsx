@@ -131,8 +131,8 @@ export default function ClientDataPage() {
                         </span>
                       </td>
                       <td>{c.firstName} {c.lastName}</td>
-                      <td>{revealed[c.id] ? c.email : maskEmail(c.email)}{!c.emailVerified && <span className="muted small"> (not verified)</span>}</td>
-                      <td>{revealed[c.id] ? c.phoneNumber : maskPhone(c.phoneNumber)}</td>
+                      <td>{revealed[c.id] ? c.email : <span className="masked">{maskEmail(c.email)}</span>}{!c.emailVerified && <span className="muted small"> (not verified)</span>}</td>
+                      <td>{revealed[c.id] ? c.phoneNumber : <span className="masked">{maskPhone(c.phoneNumber)}</span>}</td>
                       <td>{formatDateTime(c.createdAt)}</td>
                       <td>
                         <div className="client-actions">
@@ -169,8 +169,8 @@ export default function ClientDataPage() {
           </div>
           <dl className="detail-list">
             <dt>Username</dt><dd>@{client.username}</dd>
-            <dt>Email</dt><dd>{detailShown ? client.email : maskEmail(client.email)}</dd>
-            <dt>Phone</dt><dd>{detailShown ? client.phoneNumber : maskPhone(client.phoneNumber)}</dd>
+            <dt>Email</dt><dd>{detailShown ? client.email : <span className="masked">{maskEmail(client.email)}</span>}</dd>
+            <dt>Phone</dt><dd>{detailShown ? client.phoneNumber : <span className="masked">{maskPhone(client.phoneNumber)}</span>}</dd>
             <dt>Bookings</dt><dd>{client.bookingCount}</dd>
             <dt>Canceled</dt><dd>{client.cancelledCount ?? 0}</dd>
             <dt>No-shows</dt>

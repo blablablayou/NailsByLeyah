@@ -2084,6 +2084,8 @@ td .color-request-badge { margin: 2px 0 0; align-self: flex-start; }
 /* ---- Admin: client note, feedback reply, gallery ---- */
 .client-table td { padding: 12px 12px; }
 .client-table td:nth-child(3), .client-table td:nth-child(4), .client-table td:nth-child(5) { white-space: nowrap; }
+/* Hidden email and phone: the dots sit on the text's line and space like the digits beside them. */
+.masked { display: inline-block; font-variant-numeric: tabular-nums; letter-spacing: 0.12em; line-height: 1; }
 .client-detail-main, .client-detail-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .client-detail-toggle { margin: 0 0 2px -12px; }
 @media (min-width: 900px) {
